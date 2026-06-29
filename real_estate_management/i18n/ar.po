@@ -1,0 +1,1432 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* real_estate_management
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-05-25 02:37+0000\n"
+"PO-Revision-Date: 2026-05-25 02:37+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: real_estate_management
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_view_kanban
+msgid "<i class=\"fa fa-home me-1\" title=\"Home\"/>"
+msgstr ""
+
+#. module: real_estate_management
+#: model_terms:ir.ui.view,arch_db:real_estate_management.building_view_form
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_view_form
+msgid "Accept"
+msgstr "قبول"
+
+#. module: real_estate_management
+#: model:ir.model.fields.selection,name:real_estate_management.selection__real_estate_management_building_offer__status__accepted
+#: model:ir.model.fields.selection,name:real_estate_management.selection__real_estate_management_property_offer__status__accepted
+msgid "Accepted"
+msgstr "مقبول"
+
+#. module: real_estate_management
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_building__message_needaction
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_client__message_needaction
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_owner__message_needaction
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property__message_needaction
+msgid "Action Needed"
+msgstr "إجراء مطلوب"
+
+#. module: real_estate_management
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_building__active
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_building_tag__active
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_building_type__active
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_client__active
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_owner__active
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property__active
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property_tag__active
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property_type__active
+msgid "Active"
+msgstr "نشط"
+
+#. module: real_estate_management
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_building__activity_ids
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_client__activity_ids
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_owner__activity_ids
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property__activity_ids
+msgid "Activities"
+msgstr "الأنشطة"
+
+#. module: real_estate_management
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_building__activity_exception_decoration
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_client__activity_exception_decoration
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_owner__activity_exception_decoration
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr ""
+
+#. module: real_estate_management
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_building__activity_state
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_client__activity_state
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_owner__activity_state
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property__activity_state
+msgid "Activity State"
+msgstr ""
+
+#. module: real_estate_management
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_building__activity_type_icon
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_client__activity_type_icon
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_owner__activity_type_icon
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property__activity_type_icon
+msgid "Activity Type Icon"
+msgstr ""
+
+#. module: real_estate_management
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_view_form
+msgid "Add tags…"
+msgstr "إضافة وسوم..."
+
+#. module: real_estate_management
+#: model_terms:ir.actions.act_window,help:real_estate_management.building_tag_action
+msgid "Add your first building tag!"
+msgstr ""
+
+#. module: real_estate_management
+#: model_terms:ir.actions.act_window,help:real_estate_management.building_type_action
+msgid "Add your first building type!"
+msgstr ""
+
+#. module: real_estate_management
+#: model_terms:ir.actions.act_window,help:real_estate_management.owner_action
+msgid "Add your first property owner!"
+msgstr ""
+
+#. module: real_estate_management
+#: model_terms:ir.actions.act_window,help:real_estate_management.property_tag_action
+msgid "Add your first property tag!"
+msgstr ""
+
+#. module: real_estate_management
+#: model_terms:ir.actions.act_window,help:real_estate_management.property_type_action
+msgid "Add your first property type!"
+msgstr ""
+
+#. module: real_estate_management
+#: model_terms:ir.ui.view,arch_db:real_estate_management.building_view_form
+msgid "Additional Information"
+msgstr ""
+
+#. module: real_estate_management
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_client__address
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_owner__address
+msgid "Address"
+msgstr "العنوان"
+
+#. module: real_estate_management
+#: model:ir.actions.act_window,name:real_estate_management.building_action_all
+#: model:ir.ui.menu,name:real_estate_management.all_buildings_menu
+msgid "All Buildings"
+msgstr "كل المباني"
+
+#. module: real_estate_management
+#: model:ir.actions.act_window,name:real_estate_management.property_action_all
+#: model:ir.ui.menu,name:real_estate_management.all_properties_menu
+msgid "All Properties"
+msgstr "كل الخصائص"
+
+#. module: real_estate_management
+#: model_terms:ir.ui.view,arch_db:real_estate_management.building_type_view_form
+#: model_terms:ir.ui.view,arch_db:real_estate_management.building_view_form
+#: model_terms:ir.ui.view,arch_db:real_estate_management.building_view_search
+#: model_terms:ir.ui.view,arch_db:real_estate_management.owner_view_form
+#: model_terms:ir.ui.view,arch_db:real_estate_management.owner_view_search
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_view_form
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_view_search
+msgid "Archived"
+msgstr "مؤرشف"
+
+#. module: real_estate_management
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_view_form
+msgid "Are you sure you want to reset this property to Draft?"
+msgstr "هل أنت متأكد من إعادة تعيين هذا العقار إلى مسودة؟"
+
+#. module: real_estate_management
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property_line__area
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_view_list
+msgid "Area (m²)"
+msgstr "المساحة (م٢)"
+
+#. module: real_estate_management
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_building__message_attachment_count
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_client__message_attachment_count
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_owner__message_attachment_count
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: real_estate_management
+#: model_terms:ir.ui.view,arch_db:real_estate_management.building_view_search
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_view_search
+msgid "Availability"
+msgstr "التوفر"
+
+#. module: real_estate_management
+#: model_terms:ir.ui.view,arch_db:real_estate_management.building_view_search
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_view_search
+msgid "Available"
+msgstr "متاح"
+
+#. module: real_estate_management
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_building__date_availability
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property__date_availability
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_view_list
+msgid "Available From"
+msgstr "متاح من"
+
+#. module: real_estate_management
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_view_search
+msgid "Available This Month"
+msgstr "متاح هذا الشهر"
+
+#. module: real_estate_management
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_view_form
+msgid "Bedroom Lines"
+msgstr ""
+
+#. module: real_estate_management
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_building__bedrooms
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property__bedrooms
+#: model_terms:ir.ui.view,arch_db:real_estate_management.building_view_search
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_view_search
+msgid "Bedrooms"
+msgstr "غرف النوم"
+
+#. module: real_estate_management
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_building__best_offer
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property__best_offer
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_view_list
+msgid "Best Offer"
+msgstr "أفضل عرض"
+
+#. module: real_estate_management
+#: model_terms:ir.ui.view,arch_db:real_estate_management.building_view_kanban
+msgid "Best Offer:"
+msgstr "أفضل عرض:"
+
+#. module: real_estate_management
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_view_kanban
+msgid "Best offer:"
+msgstr ""
+
+#. module: real_estate_management
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_building_offer__building_id
+#: model_terms:ir.ui.view,arch_db:real_estate_management.building_view_form
+msgid "Building"
+msgstr "مبنى"
+
+#. module: real_estate_management
+#: model_terms:ir.ui.view,arch_db:real_estate_management.building_view_graph
+msgid "Building Analysis"
+msgstr ""
+
+#. module: real_estate_management
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_building_type__building_count
+msgid "Building Count"
+msgstr ""
+
+#. module: real_estate_management
+#: model_terms:ir.ui.view,arch_db:real_estate_management.building_view_form
+msgid "Building Name"
+msgstr "اسم المبنى"
+
+#. module: real_estate_management
+#: model:ir.model,name:real_estate_management.model_real_estate_management_building_offer
+msgid "Building Offer"
+msgstr ""
+
+#. module: real_estate_management
+#: model_terms:ir.ui.view,arch_db:real_estate_management.building_view_pivot
+msgid "Building Pivot"
+msgstr ""
+
+#. module: real_estate_management
+#: model:ir.model,name:real_estate_management.model_real_estate_management_building
+msgid "Building Record"
+msgstr ""
+
+#. module: real_estate_management
+#: model:ir.model,name:real_estate_management.model_real_estate_management_building_tag
+#: model_terms:ir.ui.view,arch_db:real_estate_management.building_tag_view_form
+msgid "Building Tag"
+msgstr "وسم المبنى"
+
+#. module: real_estate_management
+#: model:ir.actions.act_window,name:real_estate_management.building_tag_action
+#: model:ir.ui.menu,name:real_estate_management.building_tags_menu
+#: model_terms:ir.ui.view,arch_db:real_estate_management.building_tag_view_list
+msgid "Building Tags"
+msgstr "وسوم المباني"
+
+#. module: real_estate_management
+#: model:ir.model,name:real_estate_management.model_real_estate_management_building_type
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_building__building_type_id
+#: model_terms:ir.ui.view,arch_db:real_estate_management.building_type_view_form
+#: model_terms:ir.ui.view,arch_db:real_estate_management.building_view_search
+msgid "Building Type"
+msgstr "نوع المبنى"
+
+#. module: real_estate_management
+#: model:ir.actions.act_window,name:real_estate_management.building_type_action
+#: model:ir.ui.menu,name:real_estate_management.building_types_menu
+#: model_terms:ir.ui.view,arch_db:real_estate_management.building_type_view_list
+msgid "Building Types"
+msgstr "أنواع المباني"
+
+#. module: real_estate_management
+#: model:ir.actions.act_window,name:real_estate_management.building_action
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_building_type__building_ids
+#: model:ir.ui.menu,name:real_estate_management.buildings_menu
+#: model_terms:ir.ui.view,arch_db:real_estate_management.building_type_view_form
+#: model_terms:ir.ui.view,arch_db:real_estate_management.building_type_view_list
+msgid "Buildings"
+msgstr "المباني"
+
+#. module: real_estate_management
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_building__buyer_id
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property__partner_id
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_view_form
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_view_list
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_view_search
+msgid "Buyer"
+msgstr "المشتري"
+
+#. module: real_estate_management
+#: model:ir.model.fields.selection,name:real_estate_management.selection__real_estate_management_building__state__cancelled
+#: model_terms:ir.ui.view,arch_db:real_estate_management.building_view_search
+msgid "Cancelled"
+msgstr "ملغى"
+
+#. module: real_estate_management
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_view_form
+msgid "Characteristics"
+msgstr "الخصائص"
+
+#. module: real_estate_management
+#: model:ir.model,name:real_estate_management.model_real_estate_management_client
+msgid "Client"
+msgstr "العميل"
+
+#. module: real_estate_management
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_view_form
+msgid "Close Deal"
+msgstr "إغلاق الصفقة"
+
+#. module: real_estate_management
+#: model:ir.model.fields.selection,name:real_estate_management.selection__real_estate_management_property__state__closed
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_view_search
+msgid "Closed"
+msgstr "مغلق"
+
+#. module: real_estate_management
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_building__code
+msgid "Code"
+msgstr "الكود"
+
+#. module: real_estate_management
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_building_tag__color
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property_tag__color
+msgid "Color Index"
+msgstr "دليل اللون"
+
+#. module: real_estate_management
+#: model:ir.ui.menu,name:real_estate_management.configuration_menu
+msgid "Configuration"
+msgstr "الإعدادات"
+
+#. module: real_estate_management
+#: model:ir.model,name:real_estate_management.model_res_partner
+msgid "Contact"
+msgstr "جهة الاتصال"
+
+#. module: real_estate_management
+#: model_terms:ir.ui.view,arch_db:real_estate_management.owner_view_form
+msgid "Contact Information"
+msgstr "معلومات الاتصال"
+
+#. module: real_estate_management
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_view_form
+msgid "Create Quotation"
+msgstr "إنشاء عرض سعر"
+
+#. module: real_estate_management
+#: model_terms:ir.actions.act_window,help:real_estate_management.action_property_customer_invoices
+msgid "Create a customer invoice from a property."
+msgstr ""
+
+#. module: real_estate_management
+#: model_terms:ir.actions.act_window,help:real_estate_management.action_property_sale_orders
+msgid "Create a quotation from a property listing."
+msgstr ""
+
+#. module: real_estate_management
+#: model_terms:ir.actions.act_window,help:real_estate_management.building_action
+msgid "Create your first building record!"
+msgstr ""
+
+#. module: real_estate_management
+#: model_terms:ir.actions.act_window,help:real_estate_management.property_action
+msgid "Create your first property listing!"
+msgstr ""
+
+#. module: real_estate_management
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_building__create_uid
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_building_offer__create_uid
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_building_tag__create_uid
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_building_type__create_uid
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_client__create_uid
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_model_b__create_uid
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_model_c__create_uid
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_model_d__create_uid
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_owner__create_uid
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property__create_uid
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property_line__create_uid
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property_offer__create_uid
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property_tag__create_uid
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property_type__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: real_estate_management
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_building__create_date
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_building_offer__create_date
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_building_tag__create_date
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_building_type__create_date
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_client__create_date
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_model_b__create_date
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_model_c__create_date
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_model_d__create_date
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_owner__create_date
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property__create_date
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property_line__create_date
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property_offer__create_date
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property_tag__create_date
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property_type__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: real_estate_management
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_building__currency_id
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property__currency_id
+#: model:ir.model.fields,field_description:real_estate_management.field_res_partner__currency_id
+#: model:ir.model.fields,field_description:real_estate_management.field_res_users__currency_id
+msgid "Currency"
+msgstr ""
+
+#. module: real_estate_management
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_view_form
+msgid "Customer Invoice"
+msgstr "فاتورة عميل"
+
+#. module: real_estate_management
+#: model:ir.ui.menu,name:real_estate_management.menu_property_customer_invoices
+msgid "Customer Invoices"
+msgstr "فواتير العملاء"
+
+#. module: real_estate_management
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_building_offer__date_deadline
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property_offer__date_deadline
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_view_form
+msgid "Deadline"
+msgstr "الموعد النهائي"
+
+#. module: real_estate_management
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_view_form
+msgid "Describe the property in detail…"
+msgstr ""
+
+#. module: real_estate_management
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_building__description
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property__description
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property_line__description
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_view_form
+msgid "Description"
+msgstr "الوصف"
+
+#. module: real_estate_management
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_view_graph
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_view_list
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_view_pivot
+msgid "Difference"
+msgstr "الفرق"
+
+#. module: real_estate_management
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_building__diff_price
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property__diff_price
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_view_form
+msgid "Difference Price"
+msgstr "فرق السعر"
+
+#. module: real_estate_management
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_building__display_name
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_building_offer__display_name
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_building_tag__display_name
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_building_type__display_name
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_client__display_name
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_model_b__display_name
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_model_c__display_name
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_model_d__display_name
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_owner__display_name
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property__display_name
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property_line__display_name
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property_offer__display_name
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property_tag__display_name
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property_type__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: real_estate_management
+#: model:ir.model.fields.selection,name:real_estate_management.selection__real_estate_management_property__state__draft
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_view_search
+msgid "Draft"
+msgstr "مسودة"
+
+#. module: real_estate_management
+#: model:ir.model.fields.selection,name:real_estate_management.selection__real_estate_management_building__garden_orientation__east
+#: model:ir.model.fields.selection,name:real_estate_management.selection__real_estate_management_property__garden_orientation__east
+msgid "East"
+msgstr "شرق"
+
+#. module: real_estate_management
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_building__expected_price
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property__expected_price
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_view_list
+msgid "Expected Price"
+msgstr "السعر المتوقع"
+
+#. module: real_estate_management
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property__expected_selling_date
+msgid "Expected Selling Date"
+msgstr "تاريخ البيع المتوقع"
+
+#. module: real_estate_management
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_building__facades
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property__facades
+msgid "Facades"
+msgstr "واجهات"
+
+#. module: real_estate_management
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_building__message_follower_ids
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_client__message_follower_ids
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_owner__message_follower_ids
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property__message_follower_ids
+msgid "Followers"
+msgstr "المتابعون"
+
+#. module: real_estate_management
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_building__message_partner_ids
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_client__message_partner_ids
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_owner__message_partner_ids
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "المتابعون (شركاء)"
+
+#. module: real_estate_management
+#: model:ir.model.fields,help:real_estate_management.field_real_estate_management_building__activity_type_icon
+#: model:ir.model.fields,help:real_estate_management.field_real_estate_management_client__activity_type_icon
+#: model:ir.model.fields,help:real_estate_management.field_real_estate_management_owner__activity_type_icon
+#: model:ir.model.fields,help:real_estate_management.field_real_estate_management_property__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr ""
+
+#. module: real_estate_management
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_building__garage
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property__garage
+msgid "Garage"
+msgstr "كراج"
+
+#. module: real_estate_management
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_building__garden
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property__garden
+#: model_terms:ir.ui.view,arch_db:real_estate_management.building_view_search
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_view_form
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_view_search
+msgid "Garden"
+msgstr "حديقة"
+
+#. module: real_estate_management
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property__garden_area
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_view_form
+msgid "Garden Area (m²)"
+msgstr "مساحة الحديقة (م٢)"
+
+#. module: real_estate_management
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_building__garden_area
+msgid "Garden Area (sqm)"
+msgstr "مساحة الحديقة (م٢)"
+
+#. module: real_estate_management
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_building__garden_orientation
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property__garden_orientation
+#: model_terms:ir.ui.view,arch_db:real_estate_management.building_view_search
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_view_search
+msgid "Garden Orientation"
+msgstr "اتجاه الحديقة"
+
+#. module: real_estate_management
+#: model_terms:ir.ui.view,arch_db:real_estate_management.building_view_form
+msgid "General"
+msgstr "عام"
+
+#. module: real_estate_management
+#: model_terms:ir.ui.view,arch_db:real_estate_management.building_view_form
+msgid "General Information"
+msgstr "معلومات عامة"
+
+#. module: real_estate_management
+#: model_terms:ir.ui.view,arch_db:real_estate_management.building_view_search
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_view_search
+msgid "Group By"
+msgstr "تجميع حسب"
+
+#. module: real_estate_management
+#: model_terms:ir.ui.view,arch_db:real_estate_management.building_view_search
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_view_search
+msgid "Has Garage"
+msgstr "يحتوي على كراج"
+
+#. module: real_estate_management
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_building__has_message
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_client__has_message
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_owner__has_message
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property__has_message
+msgid "Has Message"
+msgstr "لديه رسالة"
+
+#. module: real_estate_management
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_building__id
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_building_offer__id
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_building_tag__id
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_building_type__id
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_client__id
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_model_b__id
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_model_c__id
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_model_d__id
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_owner__id
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property__id
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property_line__id
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property_offer__id
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property_tag__id
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property_type__id
+msgid "ID"
+msgstr "المعرف"
+
+#. module: real_estate_management
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_building__activity_exception_icon
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_client__activity_exception_icon
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_owner__activity_exception_icon
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property__activity_exception_icon
+msgid "Icon"
+msgstr "أيقونة"
+
+#. module: real_estate_management
+#: model:ir.model.fields,help:real_estate_management.field_real_estate_management_building__activity_exception_icon
+#: model:ir.model.fields,help:real_estate_management.field_real_estate_management_client__activity_exception_icon
+#: model:ir.model.fields,help:real_estate_management.field_real_estate_management_owner__activity_exception_icon
+#: model:ir.model.fields,help:real_estate_management.field_real_estate_management_property__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr ""
+
+#. module: real_estate_management
+#: model:ir.model.fields,help:real_estate_management.field_real_estate_management_building__message_needaction
+#: model:ir.model.fields,help:real_estate_management.field_real_estate_management_client__message_needaction
+#: model:ir.model.fields,help:real_estate_management.field_real_estate_management_owner__message_needaction
+#: model:ir.model.fields,help:real_estate_management.field_real_estate_management_property__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: real_estate_management
+#: model:ir.model.fields,help:real_estate_management.field_real_estate_management_building__message_has_error
+#: model:ir.model.fields,help:real_estate_management.field_real_estate_management_building__message_has_sms_error
+#: model:ir.model.fields,help:real_estate_management.field_real_estate_management_client__message_has_error
+#: model:ir.model.fields,help:real_estate_management.field_real_estate_management_client__message_has_sms_error
+#: model:ir.model.fields,help:real_estate_management.field_real_estate_management_owner__message_has_error
+#: model:ir.model.fields,help:real_estate_management.field_real_estate_management_owner__message_has_sms_error
+#: model:ir.model.fields,help:real_estate_management.field_real_estate_management_property__message_has_error
+#: model:ir.model.fields,help:real_estate_management.field_real_estate_management_property__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: real_estate_management
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property__invoice_count
+msgid "Invoice Count"
+msgstr "عدد الفواتير"
+
+#. module: real_estate_management
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property__invoice_ids
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_view_form
+msgid "Invoices"
+msgstr "الفواتير"
+
+#. module: real_estate_management
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_building__message_is_follower
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_client__message_is_follower
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_owner__message_is_follower
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property__message_is_follower
+msgid "Is Follower"
+msgstr "هو متابع"
+
+#. module: real_estate_management
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property__is_late
+msgid "Is Late"
+msgstr "متأخر"
+
+#. module: real_estate_management
+#: model:ir.model,name:real_estate_management.model_account_move
+msgid "Journal Entry"
+msgstr "قيد اليومية"
+
+#. module: real_estate_management
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_building__write_uid
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_building_offer__write_uid
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_building_tag__write_uid
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_building_type__write_uid
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_client__write_uid
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_model_b__write_uid
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_model_c__write_uid
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_model_d__write_uid
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_owner__write_uid
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property__write_uid
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property_line__write_uid
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property_offer__write_uid
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property_tag__write_uid
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property_type__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: real_estate_management
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_building__write_date
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_building_offer__write_date
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_building_tag__write_date
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_building_type__write_date
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_client__write_date
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_model_b__write_date
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_model_c__write_date
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_model_d__write_date
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_owner__write_date
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property__write_date
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property_line__write_date
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property_offer__write_date
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property_tag__write_date
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property_type__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: real_estate_management
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_view_search
+msgid "Late"
+msgstr "متأخر"
+
+#. module: real_estate_management
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property__line_ids
+msgid "Lines"
+msgstr "السطور"
+
+#. module: real_estate_management
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property__living_area
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_view_form
+msgid "Living Area (m²)"
+msgstr "مساحة المعيشة (م٢)"
+
+#. module: real_estate_management
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_building__living_area
+msgid "Living Area (sqm)"
+msgstr "مساحة المعيشة (م٢)"
+
+#. module: real_estate_management
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_view_form
+msgid "Mark as Sold"
+msgstr "تحديد كمباع"
+
+#. module: real_estate_management
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_building__message_has_error
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_client__message_has_error
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_owner__message_has_error
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: real_estate_management
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_building__message_ids
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_client__message_ids
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_owner__message_ids
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property__message_ids
+msgid "Messages"
+msgstr "الرسائل"
+
+#. module: real_estate_management
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_view_form
+msgid "Miscellaneous"
+msgstr "متفرقات"
+
+#. module: real_estate_management
+#: model:ir.model,name:real_estate_management.model_real_estate_management_model_a
+msgid "Model A"
+msgstr ""
+
+#. module: real_estate_management
+#: model:ir.model,name:real_estate_management.model_real_estate_management_model_b
+msgid "Model B"
+msgstr ""
+
+#. module: real_estate_management
+#: model:ir.model,name:real_estate_management.model_real_estate_management_model_c
+msgid "Model C"
+msgstr ""
+
+#. module: real_estate_management
+#: model:ir.model,name:real_estate_management.model_real_estate_management_model_d
+msgid "Model D"
+msgstr ""
+
+#. module: real_estate_management
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_building__my_activity_date_deadline
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_client__my_activity_date_deadline
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_owner__my_activity_date_deadline
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr ""
+
+#. module: real_estate_management
+#: model_terms:ir.ui.view,arch_db:real_estate_management.building_view_search
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_view_search
+msgid "My Properties"
+msgstr ""
+
+#. module: real_estate_management
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_building__name
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_client__name
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_model_b__name
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_model_c__name
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_model_d__name
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_owner__name
+msgid "Name"
+msgstr "الاسم"
+
+#. module: real_estate_management
+#: model:ir.model.fields.selection,name:real_estate_management.selection__real_estate_management_building__state__new
+#: model_terms:ir.ui.view,arch_db:real_estate_management.building_view_search
+msgid "New"
+msgstr "جديد"
+
+#. module: real_estate_management
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_building__activity_date_deadline
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_client__activity_date_deadline
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_owner__activity_date_deadline
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "الموعد النهائي للنشاط التالي"
+
+#. module: real_estate_management
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_building__activity_summary
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_client__activity_summary
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_owner__activity_summary
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property__activity_summary
+msgid "Next Activity Summary"
+msgstr "ملخص النشاط التالي"
+
+#. module: real_estate_management
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_building__activity_type_id
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_client__activity_type_id
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_owner__activity_type_id
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property__activity_type_id
+msgid "Next Activity Type"
+msgstr "نوع النشاط التالي"
+
+#. module: real_estate_management
+#: model_terms:ir.actions.act_window,help:real_estate_management.building_action_all
+msgid "No buildings found."
+msgstr ""
+
+#. module: real_estate_management
+#: model_terms:ir.actions.act_window,help:real_estate_management.property_action_all
+msgid "No properties found."
+msgstr ""
+
+#. module: real_estate_management
+#: model:ir.model.fields.selection,name:real_estate_management.selection__real_estate_management_building__garden_orientation__north
+#: model:ir.model.fields.selection,name:real_estate_management.selection__real_estate_management_property__garden_orientation__north
+msgid "North"
+msgstr "شمال"
+
+#. module: real_estate_management
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_building__no
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_view_form
+msgid "Number"
+msgstr ""
+
+#. module: real_estate_management
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_building__message_needaction_counter
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_client__message_needaction_counter
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_owner__message_needaction_counter
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: real_estate_management
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_building__message_has_error_counter
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_client__message_has_error_counter
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_owner__message_has_error_counter
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: real_estate_management
+#: model:ir.model.fields,help:real_estate_management.field_real_estate_management_building__message_needaction_counter
+#: model:ir.model.fields,help:real_estate_management.field_real_estate_management_client__message_needaction_counter
+#: model:ir.model.fields,help:real_estate_management.field_real_estate_management_owner__message_needaction_counter
+#: model:ir.model.fields,help:real_estate_management.field_real_estate_management_property__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: real_estate_management
+#: model:ir.model.fields,help:real_estate_management.field_real_estate_management_building__message_has_error_counter
+#: model:ir.model.fields,help:real_estate_management.field_real_estate_management_client__message_has_error_counter
+#: model:ir.model.fields,help:real_estate_management.field_real_estate_management_owner__message_has_error_counter
+#: model:ir.model.fields,help:real_estate_management.field_real_estate_management_property__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: real_estate_management
+#: model:ir.model.fields.selection,name:real_estate_management.selection__real_estate_management_building__state__offer_accepted
+#: model_terms:ir.ui.view,arch_db:real_estate_management.building_view_search
+msgid "Offer Accepted"
+msgstr ""
+
+#. module: real_estate_management
+#: model:ir.model.fields.selection,name:real_estate_management.selection__real_estate_management_building__state__offer_received
+#: model_terms:ir.ui.view,arch_db:real_estate_management.building_view_form
+#: model_terms:ir.ui.view,arch_db:real_estate_management.building_view_search
+msgid "Offer Received"
+msgstr ""
+
+#. module: real_estate_management
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_building__offer_ids
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_building_type__offer_count
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property__offer_ids
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property_type__offer_count
+#: model_terms:ir.ui.view,arch_db:real_estate_management.building_view_form
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_view_form
+msgid "Offers"
+msgstr "العروض"
+
+#. module: real_estate_management
+#: model_terms:ir.actions.act_window,help:real_estate_management.action_property_sale_orders
+msgid "Open a property and click <strong>Create Quotation</strong>."
+msgstr ""
+
+#. module: real_estate_management
+#: model_terms:ir.actions.act_window,help:real_estate_management.action_property_customer_invoices
+msgid "Open a property and click <strong>Customer Invoice</strong>."
+msgstr ""
+
+#. module: real_estate_management
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_view_form
+msgid "Order"
+msgstr ""
+
+#. module: real_estate_management
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property__owner_id
+#: model_terms:ir.ui.view,arch_db:real_estate_management.owner_view_form
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_view_form
+msgid "Owner"
+msgstr "المالك"
+
+#. module: real_estate_management
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property__owner_address
+msgid "Owner Address"
+msgstr ""
+
+#. module: real_estate_management
+#: model_terms:ir.ui.view,arch_db:real_estate_management.owner_view_form
+msgid "Owner Name"
+msgstr ""
+
+#. module: real_estate_management
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property__owner_phone
+msgid "Owner Phone"
+msgstr ""
+
+#. module: real_estate_management
+#: model:ir.actions.act_window,name:real_estate_management.owner_action
+#: model:ir.ui.menu,name:real_estate_management.owners_menu
+#: model_terms:ir.ui.view,arch_db:real_estate_management.owner_view_list
+msgid "Owners"
+msgstr ""
+
+#. module: real_estate_management
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_building_offer__partner_id
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property_offer__partner_id
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_view_form
+msgid "Partner"
+msgstr "الشريك"
+
+#. module: real_estate_management
+#: model:ir.model.fields.selection,name:real_estate_management.selection__real_estate_management_building_offer__status__pending
+#: model:ir.model.fields.selection,name:real_estate_management.selection__real_estate_management_property__state__pending
+#: model:ir.model.fields.selection,name:real_estate_management.selection__real_estate_management_property_offer__status__pending
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_view_search
+msgid "Pending"
+msgstr "معلق"
+
+#. module: real_estate_management
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_client__phone
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_owner__phone
+msgid "Phone"
+msgstr "الهاتف"
+
+#. module: real_estate_management
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_building__postcode
+msgid "Post Code"
+msgstr ""
+
+#. module: real_estate_management
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property__postcode
+msgid "Postcode"
+msgstr "الرمز البريدي"
+
+#. module: real_estate_management
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_view_form
+msgid "Postcode / ZIP"
+msgstr ""
+
+#. module: real_estate_management
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_building_offer__price
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property_offer__price
+msgid "Price"
+msgstr "السعر"
+
+#. module: real_estate_management
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_view_form
+msgid "Pricing"
+msgstr ""
+
+#. module: real_estate_management
+#: model:ir.actions.act_window,name:real_estate_management.property_action
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_client__property_ids
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_owner__property_ids
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property_type__property_ids
+#: model:ir.ui.menu,name:real_estate_management.properties_menu
+#: model_terms:ir.ui.view,arch_db:real_estate_management.owner_view_form
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_type_view_form
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_type_view_list
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_view_list
+msgid "Properties"
+msgstr "الخصائص"
+
+#. module: real_estate_management
+#: model:ir.model,name:real_estate_management.model_real_estate_management_property
+#: model:ir.model.fields,field_description:real_estate_management.field_account_bank_statement_line__property_id
+#: model:ir.model.fields,field_description:real_estate_management.field_account_move__property_id
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property_line__property_id
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property_offer__property_id
+#: model:ir.model.fields,field_description:real_estate_management.field_res_partner__property_id
+#: model:ir.model.fields,field_description:real_estate_management.field_res_users__property_id
+#: model:ir.model.fields,field_description:real_estate_management.field_sale_order__property_id
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_view_form
+msgid "Property"
+msgstr "عقار"
+
+#. module: real_estate_management
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_view_graph
+msgid "Property Analysis"
+msgstr ""
+
+#. module: real_estate_management
+#: model:ir.model,name:real_estate_management.model_real_estate_management_property_line
+msgid "Property Bedroom Line"
+msgstr ""
+
+#. module: real_estate_management
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property_type__property_count
+msgid "Property Count"
+msgstr ""
+
+#. module: real_estate_management
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_view_form
+msgid "Property Details"
+msgstr ""
+
+#. module: real_estate_management
+#: model:ir.actions.act_window,name:real_estate_management.action_property_customer_invoices
+msgid "Property Invoices"
+msgstr ""
+
+#. module: real_estate_management
+#: model:ir.model,name:real_estate_management.model_real_estate_management_property_offer
+msgid "Property Offer"
+msgstr "عرض العقار"
+
+#. module: real_estate_management
+#: model:ir.model,name:real_estate_management.model_real_estate_management_owner
+msgid "Property Owner"
+msgstr ""
+
+#. module: real_estate_management
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_view_pivot
+msgid "Property Pivot"
+msgstr ""
+
+#. module: real_estate_management
+#: model:product.template,name:real_estate_management.product_property_service_product_template
+msgid "Property Sale"
+msgstr ""
+
+#. module: real_estate_management
+#: model:ir.model,name:real_estate_management.model_real_estate_management_property_tag
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_tag_view_form
+msgid "Property Tag"
+msgstr "وسم العقار"
+
+#. module: real_estate_management
+#: model:ir.actions.act_window,name:real_estate_management.property_tag_action
+#: model:ir.ui.menu,name:real_estate_management.property_tags_menu
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_tag_view_list
+msgid "Property Tags"
+msgstr "وسوم العقارات"
+
+#. module: real_estate_management
+#: model:ir.model,name:real_estate_management.model_real_estate_management_property_type
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property__property_type_id
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_type_view_form
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_view_search
+msgid "Property Type"
+msgstr "نوع العقار"
+
+#. module: real_estate_management
+#: model:ir.actions.act_window,name:real_estate_management.property_type_action
+#: model:ir.ui.menu,name:real_estate_management.property_types_menu
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_type_view_list
+msgid "Property Types"
+msgstr "أنواع العقارات"
+
+#. module: real_estate_management
+#: model:ir.actions.server,name:real_estate_management.check_selling_date_cron_ir_actions_server
+msgid "Property: Check Selling Date"
+msgstr ""
+
+#. module: real_estate_management
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_view_form
+msgid "Quotations"
+msgstr ""
+
+#. module: real_estate_management
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property__sale_order_ids
+msgid "Quotations / Sales Orders"
+msgstr ""
+
+#. module: real_estate_management
+#: model:ir.ui.menu,name:real_estate_management.real_estate_root_menu
+msgid "Real Estate"
+msgstr "العقارات"
+
+#. module: real_estate_management
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property__ref
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_type_view_form
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_view_form
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_view_list
+msgid "Reference"
+msgstr ""
+
+#. module: real_estate_management
+#: model_terms:ir.ui.view,arch_db:real_estate_management.building_view_form
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_view_form
+msgid "Refuse"
+msgstr ""
+
+#. module: real_estate_management
+#: model:ir.model.fields.selection,name:real_estate_management.selection__real_estate_management_building_offer__status__refused
+#: model:ir.model.fields.selection,name:real_estate_management.selection__real_estate_management_property_offer__status__refused
+msgid "Refused"
+msgstr "مرفوض"
+
+#. module: real_estate_management
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_view_form
+msgid "Reset to Draft"
+msgstr ""
+
+#. module: real_estate_management
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_building__activity_user_id
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_client__activity_user_id
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_owner__activity_user_id
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property__activity_user_id
+msgid "Responsible User"
+msgstr ""
+
+#. module: real_estate_management
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_building__message_has_sms_error
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_client__message_has_sms_error
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_owner__message_has_sms_error
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr ""
+
+#. module: real_estate_management
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_view_form
+msgid "Sales"
+msgstr "المبيعات"
+
+#. module: real_estate_management
+#: model:ir.model,name:real_estate_management.model_sale_order
+msgid "Sales Order"
+msgstr ""
+
+#. module: real_estate_management
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property__sale_order_count
+msgid "Sales Order Count"
+msgstr ""
+
+#. module: real_estate_management
+#: model:ir.actions.act_window,name:real_estate_management.action_property_sale_orders
+#: model:ir.ui.menu,name:real_estate_management.menu_property_sale_orders
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_view_form
+msgid "Sales Orders"
+msgstr "أوامر البيع"
+
+#. module: real_estate_management
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_building__salesperson_id
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property__salesperson_id
+#: model_terms:ir.ui.view,arch_db:real_estate_management.building_view_search
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_view_search
+msgid "Salesperson"
+msgstr ""
+
+#. module: real_estate_management
+#: model_terms:ir.ui.view,arch_db:real_estate_management.owner_view_search
+msgid "Search Owners"
+msgstr ""
+
+#. module: real_estate_management
+#: model_terms:ir.ui.view,arch_db:real_estate_management.building_view_search
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_view_search
+msgid "Search Properties"
+msgstr ""
+
+#. module: real_estate_management
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_building__selling_price
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property__selling_price
+#: model:ir.model.fields,field_description:real_estate_management.field_res_partner__price
+#: model:ir.model.fields,field_description:real_estate_management.field_res_users__price
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_view_list
+msgid "Selling Price"
+msgstr "سعر البيع"
+
+#. module: real_estate_management
+#: model_terms:ir.ui.view,arch_db:real_estate_management.building_view_form
+msgid "Set Accepted"
+msgstr ""
+
+#. module: real_estate_management
+#: model_terms:ir.ui.view,arch_db:real_estate_management.building_view_form
+msgid "Set Cancelled"
+msgstr ""
+
+#. module: real_estate_management
+#: model_terms:ir.ui.view,arch_db:real_estate_management.building_view_form
+msgid "Set New"
+msgstr ""
+
+#. module: real_estate_management
+#: model_terms:ir.ui.view,arch_db:real_estate_management.building_view_form
+msgid "Set Sold"
+msgstr ""
+
+#. module: real_estate_management
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_view_form
+msgid "Set to Pending"
+msgstr ""
+
+#. module: real_estate_management
+#: model:ir.model.fields.selection,name:real_estate_management.selection__real_estate_management_building__state__sold
+#: model:ir.model.fields.selection,name:real_estate_management.selection__real_estate_management_property__state__sold
+#: model_terms:ir.ui.view,arch_db:real_estate_management.building_view_search
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_view_form
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_view_search
+msgid "Sold"
+msgstr "مباع"
+
+#. module: real_estate_management
+#: model:ir.model.fields.selection,name:real_estate_management.selection__real_estate_management_building__garden_orientation__south
+#: model:ir.model.fields.selection,name:real_estate_management.selection__real_estate_management_property__garden_orientation__south
+msgid "South"
+msgstr "جنوب"
+
+#. module: real_estate_management
+#: model_terms:ir.ui.view,arch_db:real_estate_management.building_view_search
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_view_search
+msgid "State"
+msgstr "الحالة"
+
+#. module: real_estate_management
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_building__state
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_building_offer__status
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property__state
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property_offer__status
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_view_form
+msgid "Status"
+msgstr "الحالة"
+
+#. module: real_estate_management
+#: model:ir.model.fields,help:real_estate_management.field_real_estate_management_building__activity_state
+#: model:ir.model.fields,help:real_estate_management.field_real_estate_management_client__activity_state
+#: model:ir.model.fields,help:real_estate_management.field_real_estate_management_owner__activity_state
+#: model:ir.model.fields,help:real_estate_management.field_real_estate_management_property__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+
+#. module: real_estate_management
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_building_tag__name
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property_tag__name
+msgid "Tag"
+msgstr ""
+
+#. module: real_estate_management
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_building__tag_ids
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property__tag_ids
+msgid "Tags"
+msgstr "الوسوم"
+
+#. module: real_estate_management
+#: model:ir.model.constraint,message:real_estate_management.constraint_real_estate_management_building_name_unique
+msgid "The building name must be unique!"
+msgstr ""
+
+#. module: real_estate_management
+#: model:ir.model.constraint,message:real_estate_management.constraint_real_estate_management_property_type_property_unique_name
+msgid "The property type name must be unique!"
+msgstr ""
+
+#. module: real_estate_management
+#: model:ir.model.constraint,message:real_estate_management.constraint_real_estate_management_property_tag_name_unique
+msgid "The tag name must be unique!"
+msgstr ""
+
+#. module: real_estate_management
+#: model:ir.model.constraint,message:real_estate_management.constraint_real_estate_management_building_type_building_unique_name
+msgid "This name already exists!"
+msgstr ""
+
+#. module: real_estate_management
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property__name
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_view_form
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_view_list
+msgid "Title"
+msgstr "العنوان"
+
+#. module: real_estate_management
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property__total_area
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_view_form
+msgid "Total Area (m²)"
+msgstr ""
+
+#. module: real_estate_management
+#: model_terms:ir.actions.act_window,help:real_estate_management.building_action
+msgid ""
+"Track all buildings, manage their units/status, and link options/offers."
+msgstr ""
+
+#. module: real_estate_management
+#: model_terms:ir.actions.act_window,help:real_estate_management.property_action
+msgid ""
+"Track all your real-estate properties, manage offers, and close deals from "
+"one place."
+msgstr ""
+
+#. module: real_estate_management
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_building_type__name
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property_type__name
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_view_list
+msgid "Type"
+msgstr ""
+
+#. module: real_estate_management
+#: model:ir.model.fields,help:real_estate_management.field_real_estate_management_building__activity_exception_decoration
+#: model:ir.model.fields,help:real_estate_management.field_real_estate_management_client__activity_exception_decoration
+#: model:ir.model.fields,help:real_estate_management.field_real_estate_management_owner__activity_exception_decoration
+#: model:ir.model.fields,help:real_estate_management.field_real_estate_management_property__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr ""
+
+#. module: real_estate_management
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_building_offer__validity
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property_offer__validity
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_view_form
+msgid "Validity (days)"
+msgstr ""
+
+#. module: real_estate_management
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_building__website_message_ids
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_client__website_message_ids
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_owner__website_message_ids
+#: model:ir.model.fields,field_description:real_estate_management.field_real_estate_management_property__website_message_ids
+msgid "Website Messages"
+msgstr ""
+
+#. module: real_estate_management
+#: model:ir.model.fields,help:real_estate_management.field_real_estate_management_building__website_message_ids
+#: model:ir.model.fields,help:real_estate_management.field_real_estate_management_client__website_message_ids
+#: model:ir.model.fields,help:real_estate_management.field_real_estate_management_owner__website_message_ids
+#: model:ir.model.fields,help:real_estate_management.field_real_estate_management_property__website_message_ids
+msgid "Website communication history"
+msgstr ""
+
+#. module: real_estate_management
+#: model:ir.model.fields.selection,name:real_estate_management.selection__real_estate_management_building__garden_orientation__west
+#: model:ir.model.fields.selection,name:real_estate_management.selection__real_estate_management_property__garden_orientation__west
+msgid "West"
+msgstr "غرب"
+
+#. module: real_estate_management
+#: model_terms:ir.ui.view,arch_db:real_estate_management.building_view_search
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_view_search
+msgid "With Garden"
+msgstr ""
+
+#. module: real_estate_management
+#: model_terms:ir.ui.view,arch_db:real_estate_management.building_view_search
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_view_search
+msgid "Without Garden"
+msgstr ""
+
+#. module: real_estate_management
+#: model_terms:ir.ui.view,arch_db:real_estate_management.building_view_kanban
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_view_kanban
+msgid "beds ·"
+msgstr ""
+
+#. module: real_estate_management
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_type_view_form
+msgid "e.g. Apartment, Villa…"
+msgstr ""
+
+#. module: real_estate_management
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_view_form
+msgid "e.g. Beautiful Villa in Cairo"
+msgstr ""
+
+#. module: real_estate_management
+#: model_terms:ir.ui.view,arch_db:real_estate_management.building_type_view_form
+msgid "e.g. Residential, Commercial…"
+msgstr ""
+
+#. module: real_estate_management
+#: model_terms:ir.ui.view,arch_db:real_estate_management.building_view_kanban
+#: model_terms:ir.ui.view,arch_db:real_estate_management.property_view_kanban
+msgid "m²"
+msgstr ""

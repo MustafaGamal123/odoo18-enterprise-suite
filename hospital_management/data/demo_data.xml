@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- Demo Hospital -->
+        <record id="demo_hospital_main" model="hospital.hospital">
+            <field name="name">City General Hospital</field>
+            <field name="code">CGH</field>
+            <field name="phone">+1 555-0198</field>
+            <field name="email">info@citygeneral.com</field>
+            <field name="city">New York</field>
+        </record>
+
+        <!-- Demo Departments -->
+        <record id="demo_dept_cardiology" model="hospital.department">
+            <field name="name">Cardiology</field>
+            <field name="code">CARDIO</field>
+            <field name="hospital_id" ref="demo_hospital_main"/>
+            <field name="color">3</field>
+        </record>
+        
+        <record id="demo_dept_orthopedics" model="hospital.department">
+            <field name="name">Orthopedics</field>
+            <field name="code">ORTHO</field>
+            <field name="hospital_id" ref="demo_hospital_main"/>
+            <field name="color">4</field>
+        </record>
+
+        <!-- Demo Doctors -->
+        <record id="demo_doctor_smith" model="hospital.doctor">
+            <field name="name">John Smith</field>
+            <field name="specialization">Cardiologist</field>
+            <field name="hospital_id" ref="demo_hospital_main"/>
+            <field name="department_id" ref="demo_dept_cardiology"/>
+            <field name="phone">+1 555-1001</field>
+            <field name="consultation_fee">150.0</field>
+            <field name="working_days" eval="[(6, 0, [ref('working_day_mon'), ref('working_day_wed'), ref('working_day_fri')])]"/>
+        </record>
+        
+        <record id="demo_doctor_doe" model="hospital.doctor">
+            <field name="name">Jane Doe</field>
+            <field name="specialization">Orthopedic Surgeon</field>
+            <field name="hospital_id" ref="demo_hospital_main"/>
+            <field name="department_id" ref="demo_dept_orthopedics"/>
+            <field name="phone">+1 555-1002</field>
+            <field name="consultation_fee">200.0</field>
+            <field name="working_days" eval="[(6, 0, [ref('working_day_tue'), ref('working_day_thu')])]"/>
+        </record>
+
+        <!-- Demo Diseases -->
+        <record id="demo_disease_hypertension" model="hospital.disease">
+            <field name="name">Hypertension</field>
+            <field name="is_chronic">True</field>
+        </record>
+        
+        <record id="demo_disease_diabetes" model="hospital.disease">
+            <field name="name">Type 2 Diabetes</field>
+            <field name="is_chronic">True</field>
+        </record>
+
+        <!-- Demo Patients -->
+        <record id="demo_patient_alice" model="hospital.patient">
+            <field name="name">Alice Johnson</field>
+            <field name="gender">female</field>
+            <field name="date_of_birth">1985-06-15</field>
+            <field name="phone">+1 555-2001</field>
+            <field name="hospital_id" ref="demo_hospital_main"/>
+            <field name="blood_group">O+</field>
+            <field name="height">165</field>
+            <field name="weight">68</field>
+            <field name="disease_ids" eval="[(6, 0, [ref('demo_disease_hypertension')])]"/>
+        </record>
+
+        <record id="demo_patient_bob" model="hospital.patient">
+            <field name="name">Bob Williams</field>
+            <field name="gender">male</field>
+            <field name="date_of_birth">1978-11-03</field>
+            <field name="phone">+1 555-2002</field>
+            <field name="hospital_id" ref="demo_hospital_main"/>
+            <field name="blood_group">A-</field>
+            <field name="height">180</field>
+            <field name="weight">85</field>
+        </record>
+
+        <!-- Demo Rooms -->
+        <record id="demo_room_101" model="hospital.room">
+            <field name="name">101</field>
+            <field name="hospital_id" ref="demo_hospital_main"/>
+            <field name="room_type">general</field>
+            <field name="capacity">2</field>
+            <field name="cost_per_day">100.0</field>
+            <field name="floor">1</field>
+        </record>
+        
+        <record id="demo_room_vip1" model="hospital.room">
+            <field name="name">VIP-1</field>
+            <field name="hospital_id" ref="demo_hospital_main"/>
+            <field name="room_type">private</field>
+            <field name="capacity">1</field>
+            <field name="cost_per_day">350.0</field>
+            <field name="floor">2</field>
+        </record>
+
+        <!-- Demo Medicines -->
+        <record id="demo_medicine_paracetamol" model="hospital.medicine">
+            <field name="name">Paracetamol</field>
+            <field name="generic_name">Acetaminophen</field>
+            <field name="dosage_form">tablet</field>
+            <field name="strength">500mg</field>
+            <field name="price">5.0</field>
+            <field name="category_id" ref="medicine_cat_analgesics"/>
+        </record>
+        
+        <record id="demo_medicine_amoxicillin" model="hospital.medicine">
+            <field name="name">Amoxicillin</field>
+            <field name="generic_name">Amoxicillin</field>
+            <field name="dosage_form">capsule</field>
+            <field name="strength">250mg</field>
+            <field name="price">15.0</field>
+            <field name="category_id" ref="medicine_cat_antibiotics"/>
+        </record>
+
+    </data>
+</odoo>

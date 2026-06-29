@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    wizard/borrow_wizard_views.xml
+    Form view for the Borrow Wizard dialog (modal).
+-->
+<odoo>
+
+    <record id="view_borrow_wizard_form" model="ir.ui.view">
+        <field name="name">library.borrow.wizard.form</field>
+        <field name="model">library.borrow.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Borrow a Book">
+                <sheet>
+                    <div class="alert alert-info" role="alert">
+                        <i class="fa fa-info-circle"/> Fill in the details below to borrow a book.
+                    </div>
+
+                    <group>
+                        <group string="Book &amp; Member">
+                            <field name="book_id"
+                                   domain="[('state', '=', 'available')]"
+                                   options="{'no_create': True}"/>
+                            <field name="member_id"
+                                   domain="[('state', '=', 'active')]"
+                                   options="{'no_create': True}"/>
+                        </group>
+                        <group string="Loan Period">
+                            <field name="borrow_date"/>
+                            <field name="due_date"/>
+                        </group>
+                    </group>
+
+                    <!-- Member Borrow Status -->
+                    <group string="Member Status" invisible="not member_id">
+                        <field name="member_active_borrows" readonly="1"
+                               string="Current Active Borrows"/>
+                        <field name="member_borrow_limit" readonly="1"
+                               string="Max Allowed"/>
+                    </group>
+
+                    <!-- Warning if book not available -->
+                    <div class="alert alert-warning" role="alert"
+                         invisible="book_available or not book_id">
+                        <i class="fa fa-warning"/>
+                        This book has no available copies.
+                    </div>
+
+                    <!-- Warning if member at limit -->
+                    <div class="alert alert-danger" role="alert"
+                         invisible="not member_id or member_active_borrows &lt; member_borrow_limit">
+                        <i class="fa fa-ban"/>
+                        This member has reached their maximum borrow limit!
+                    </div>
+
+                    <group string="Notes">
+                        <field name="notes" nolabel="1" placeholder="Optional notes..."/>
+                    </group>
+                </sheet>
+
+                <footer>
+                    <button name="action_confirm_borrow" string="Confirm Borrow"
+                            type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Window Action for the wizard -->
+    <record id="action_borrow_wizard" model="ir.actions.act_window">
+        <field name="name">Borrow Book</field>
+        <field name="res_model">library.borrow.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="groups_id" eval="[(4, ref('library_management.group_library_librarian'))]"/>
+    </record>
+
+</odoo>

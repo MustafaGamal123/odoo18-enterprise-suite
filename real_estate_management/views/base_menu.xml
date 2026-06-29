@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- Root Menu -->
+    <menuitem id="real_estate_root_menu"
+              name="Real Estate"
+              web_icon="real_estate_management,static/description/icon.png"
+              sequence="30"/>
+
+    <!-- Properties Menu -->
+    <menuitem id="real_estate_properties_menu"
+              name="Properties"
+              parent="real_estate_root_menu"
+              sequence="10"/>
+
+    <!-- Offers Menu -->
+    <menuitem id="real_estate_offers_menu"
+              name="Offers"
+              parent="real_estate_root_menu"
+              sequence="20"/>
+
+    <!-- Customers Menu -->
+    <menuitem id="real_estate_customers_menu"
+              name="Customers"
+              parent="real_estate_root_menu"
+              sequence="30"/>
+
+    <!-- Configuration Menu -->
+    <menuitem id="real_estate_configuration_menu"
+              name="Configuration"
+              parent="real_estate_root_menu"
+              sequence="100"/>
+
+</odoo>

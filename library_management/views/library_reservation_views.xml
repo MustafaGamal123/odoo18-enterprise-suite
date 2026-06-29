@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    views/library_reservation_views.xml
+    Reservation views: List, Form, Kanban, Search
+-->
+<odoo>
+
+    <record id="view_library_reservation_list" model="ir.ui.view">
+        <field name="name">library.reservation.list</field>
+        <field name="model">library.reservation</field>
+        <field name="arch" type="xml">
+            <list string="Reservations"
+                  decoration-success="state == 'fulfilled'"
+                  decoration-warning="state == 'confirmed'"
+                  decoration-danger="state == 'expired'">
+                <field name="name" string="Reference"/>
+                <field name="book_id"/>
+                <field name="member_id"/>
+                <field name="reservation_date"/>
+                <field name="expiry_date"/>
+                <field name="priority" widget="priority"/>
+                <field name="state" widget="badge"/>
+                <button name="action_confirm" string="Notify" type="object"
+                        class="btn-warning btn-sm"
+                        invisible="state != 'pending'"
+                        groups="library_management.group_library_librarian"/>
+                <button name="action_fulfill" string="Fulfill" type="object"
+                        class="btn-success btn-sm"
+                        invisible="state not in ('pending', 'confirmed')"
+                        groups="library_management.group_library_librarian"/>
+                <button name="action_cancel" string="Cancel" type="object"
+                        class="btn-secondary btn-sm"
+                        invisible="state in ('fulfilled', 'cancelled', 'expired')"
+                        groups="library_management.group_library_librarian"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_library_reservation_form" model="ir.ui.view">
+        <field name="name">library.reservation.form</field>
+        <field name="model">library.reservation</field>
+        <field name="arch" type="xml">
+            <form string="Book Reservation">
+                <header>
+                    <button name="action_confirm" string="Notify Member"
+                            type="object" class="btn-warning"
+                            invisible="state != 'pending'"
+                            groups="library_management.group_library_librarian"/>
+                    <button name="action_fulfill" string="Fulfill Reservation"
+                            type="object" class="btn-success"
+                            invisible="state not in ('pending', 'confirmed')"
+                            groups="library_management.group_library_librarian"/>
+                    <button name="action_cancel" string="Cancel"
+                            type="object" class="btn-secondary"
+                            invisible="state in ('fulfilled', 'cancelled', 'expired')"
+                            groups="library_management.group_library_librarian"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="pending,confirmed,fulfilled"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group string="Reservation Details">
+                            <field name="book_id" readonly="state != 'pending'"
+                                   options="{'no_create': True}"/>
+                            <field name="book_state" readonly="1"/>
+                            <field name="member_id" readonly="state != 'pending'"
+                                   options="{'no_create': True}"/>
+                            <field name="member_state" readonly="1"/>
+                            <field name="priority" widget="priority"/>
+                        </group>
+                        <group string="Dates">
+                            <field name="reservation_date"/>
+                            <field name="expiry_date"/>
+                        </group>
+                    </group>
+                    <group string="Notes">
+                        <field name="notes" nolabel="1" placeholder="Optional notes..."/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_library_reservation_search" model="ir.ui.view">
+        <field name="name">library.reservation.search</field>
+        <field name="model">library.reservation</field>
+        <field name="arch" type="xml">
+            <search string="Search Reservations">
+                <field name="name" string="Reference"/>
+                <field name="book_id" string="Book"/>
+                <field name="member_id" string="Member"/>
+                <filter string="Pending" name="filter_pending"
+                        domain="[('state', '=', 'pending')]"/>
+                <filter string="Confirmed" name="filter_confirmed"
+                        domain="[('state', '=', 'confirmed')]"/>
+                <filter string="Expired" name="filter_expired"
+                        domain="[('state', '=', 'expired')]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Status" name="group_state"
+                            context="{'group_by': 'state'}"/>
+                    <filter string="Priority" name="group_priority"
+                            context="{'group_by': 'priority'}"/>
+                    <filter string="Book" name="group_book"
+                            context="{'group_by': 'book_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_library_reservation" model="ir.actions.act_window">
+        <field name="name">Reservations</field>
+        <field name="res_model">library.reservation</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_library_reservation_search"/>
+        <field name="context">{'search_default_filter_pending': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No reservations yet.
+            </p>
+        </field>
+    </record>
+
+</odoo>

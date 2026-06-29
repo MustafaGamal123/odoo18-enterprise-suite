@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    wizard/return_wizard_views.xml
+    Form view for the Return Wizard dialog (modal).
+    Shows fine preview before confirming the return.
+-->
+<odoo>
+
+    <record id="view_return_wizard_form" model="ir.ui.view">
+        <field name="name">library.return.wizard.form</field>
+        <field name="model">library.return.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Process Book Return">
+                <sheet>
+                    <group>
+                        <group string="Return Details">
+                            <field name="borrow_id"
+                                   domain="[('state', 'in', ('borrowed', 'overdue'))]"
+                                   options="{'no_create': True}"/>
+                            <field name="book_id" readonly="1"/>
+                            <field name="member_id" readonly="1"/>
+                            <field name="due_date" readonly="1"/>
+                            <field name="return_date"/>
+                        </group>
+                        <group string="Fine Preview">
+                            <field name="is_overdue" readonly="1" widget="boolean_toggle"/>
+                            <field name="days_overdue" readonly="1"/>
+                            <field name="estimated_fine" readonly="1"
+                                   string="Estimated Fine (EGP)"/>
+                        </group>
+                    </group>
+
+                    <!-- Fine Warning -->
+                    <div class="alert alert-danger" role="alert"
+                         invisible="not is_overdue">
+                        <i class="fa fa-money"/>
+                        This return is <strong><field name="days_overdue" readonly="1"/> days late</strong>.
+                        A fine of <strong>EGP <field name="estimated_fine" readonly="1"/></strong>
+                        will be automatically created.
+                    </div>
+
+                    <group string="Notes">
+                        <field name="notes" nolabel="1" placeholder="Return notes..."/>
+                    </group>
+                </sheet>
+
+                <footer>
+                    <button name="action_confirm_return" string="Confirm Return"
+                            type="object" class="btn-success"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Window Action for the return wizard -->
+    <record id="action_return_wizard" model="ir.actions.act_window">
+        <field name="name">Return Book</field>
+        <field name="res_model">library.return.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="groups_id" eval="[(4, ref('library_management.group_library_librarian'))]"/>
+    </record>
+
+</odoo>

@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    report/borrow_receipt_report.xml
+    QWeb PDF report: Borrow Receipt
+    Printed when a book is borrowed. Shows book details, member info, due date.
+-->
+<odoo>
+
+    <!-- ── Report Action ──────────────────────────────────────────────────── -->
+    <record id="action_report_borrow_receipt" model="ir.actions.report">
+        <field name="name">Borrow Receipt</field>
+        <field name="model">library.borrow</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">library_management.report_borrow_receipt_template</field>
+        <field name="report_file">library_management.report_borrow_receipt_template</field>
+        <field name="print_report_name">'Borrow Receipt - %s' % (object.name)</field>
+        <field name="binding_model_id" ref="model_library_borrow"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- ── QWeb Template ──────────────────────────────────────────────────── -->
+    <template id="report_borrow_receipt_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <!-- Header -->
+                        <div style="text-align: center; border-bottom: 3px solid #2c3e7c; padding-bottom: 16px; margin-bottom: 24px;">
+                            <h1 style="color: #2c3e7c; margin: 0; font-size: 28px;">
+                                📚 Library Borrow Receipt
+                            </h1>
+                            <p style="color: #666; margin: 4px 0 0;">
+                                Reference: <strong><t t-esc="doc.name"/></strong>
+                            </p>
+                        </div>
+
+                        <!-- Main Content Grid -->
+                        <div style="display: flex; gap: 24px; margin-bottom: 24px;">
+
+                            <!-- Book Info -->
+                            <div style="flex: 1; border: 1px solid #ddd; border-radius: 8px; padding: 16px;">
+                                <h3 style="color: #2c3e7c; border-bottom: 1px solid #eee; padding-bottom: 8px;">
+                                    📖 Book Details
+                                </h3>
+                                <table style="width: 100%; border-collapse: collapse;">
+                                    <tr>
+                                        <td style="padding: 6px 0; font-weight: bold; color: #555; width: 40%;">Title</td>
+                                        <td style="padding: 6px 0;"><t t-esc="doc.book_id.name"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 6px 0; font-weight: bold; color: #555;">ISBN</td>
+                                        <td style="padding: 6px 0;"><t t-esc="doc.book_id.isbn or 'N/A'"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 6px 0; font-weight: bold; color: #555;">Authors</td>
+                                        <td style="padding: 6px 0;">
+                                            <t t-esc="', '.join(doc.book_id.author_ids.mapped('name')) or 'N/A'"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 6px 0; font-weight: bold; color: #555;">Publisher</td>
+                                        <td style="padding: 6px 0;">
+                                            <t t-esc="doc.book_id.publisher_id.name or 'N/A'"/>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+
+                            <!-- Member Info -->
+                            <div style="flex: 1; border: 1px solid #ddd; border-radius: 8px; padding: 16px;">
+                                <h3 style="color: #2c3e7c; border-bottom: 1px solid #eee; padding-bottom: 8px;">
+                                    👤 Member Details
+                                </h3>
+                                <table style="width: 100%; border-collapse: collapse;">
+                                    <tr>
+                                        <td style="padding: 6px 0; font-weight: bold; color: #555; width: 40%;">Name</td>
+                                        <td style="padding: 6px 0;"><t t-esc="doc.member_id.name"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 6px 0; font-weight: bold; color: #555;">Member ID</td>
+                                        <td style="padding: 6px 0;"><t t-esc="doc.member_id.member_id"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 6px 0; font-weight: bold; color: #555;">Email</td>
+                                        <td style="padding: 6px 0;"><t t-esc="doc.member_id.email"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 6px 0; font-weight: bold; color: #555;">Phone</td>
+                                        <td style="padding: 6px 0;">
+                                            <t t-esc="doc.member_id.phone or 'N/A'"/>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Loan Dates -->
+                        <div style="background: #f0f4ff; border-radius: 8px; padding: 16px; margin-bottom: 24px;">
+                            <h3 style="color: #2c3e7c; margin: 0 0 12px;">📅 Loan Period</h3>
+                            <div style="display: flex; gap: 32px;">
+                                <div>
+                                    <div style="color: #888; font-size: 12px;">BORROW DATE</div>
+                                    <div style="font-size: 18px; font-weight: bold;">
+                                        <t t-esc="doc.borrow_date"/>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div style="color: #888; font-size: 12px;">DUE DATE</div>
+                                    <div style="font-size: 18px; font-weight: bold; color: #e74c3c;">
+                                        <t t-esc="doc.due_date"/>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div style="color: #888; font-size: 12px;">PROCESSED BY</div>
+                                    <div style="font-size: 16px;">
+                                        <t t-esc="doc.librarian_id.name"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Fine Policy Notice -->
+                        <div style="background: #fff3cd; border: 1px solid #ffc107; border-radius: 8px; padding: 12px;">
+                            <strong>⚠️ Late Return Policy:</strong>
+                            A fine of <strong>EGP 5.00 per day</strong> will be charged for late returns.
+                            Please return the book by <strong><t t-esc="doc.due_date"/></strong> to avoid charges.
+                        </div>
+
+                        <!-- Signature Area -->
+                        <div style="display: flex; justify-content: space-between; margin-top: 48px;">
+                            <div style="text-align: center; width: 200px;">
+                                <div style="border-top: 1px solid #333; padding-top: 8px;">Member Signature</div>
+                            </div>
+                            <div style="text-align: center; width: 200px;">
+                                <div style="border-top: 1px solid #333; padding-top: 8px;">Librarian Signature</div>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+</odoo>

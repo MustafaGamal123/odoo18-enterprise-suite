@@ -1,0 +1,562 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="building_view_list" model="ir.ui.view">
+        <field name="name">real_estate_management.building.list</field>
+        <field name="model">real_estate_management.building</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="expected_price"
+                       widget="monetary"
+                       options="{'currency_field': 'currency_id'}"/>
+                <field name="state"/>
+                <field name="building_type_id"/>
+                <field name="no"/>
+                <field name="code"/>
+                <field name="description"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="building_view_form" model="ir.ui.view">
+        <field name="name">real_estate_management.building.form</field>
+        <field name="model">real_estate_management.building</field>
+
+        <field name="arch" type="xml">
+            <form string="Building" class="real_estate_management_building_form">
+                <header>
+                    <button name="action_set_new"
+                            type="object"
+                            string="Set New"
+                            invisible="state in ['new', 'sold', 'cancelled']"/>
+
+                    <button name="action_set_offer_received"
+                            type="object"
+                            string="Offer Received"
+                            invisible="state in ['offer_received', 'sold', 'cancelled']"/>
+
+                    <button name="action_set_offer_accepted"
+                            type="object"
+                            string="Set Accepted"
+                            invisible="state in ['offer_accepted', 'sold', 'cancelled']"/>
+
+                    <button name="action_set_sold"
+                            type="object"
+                            string="Set Sold"
+                            invisible="state in ['sold', 'cancelled']"/>
+
+                    <button name="action_set_cancelled"
+                            type="object"
+                            string="Set Cancelled"
+                            invisible="state in ['sold', 'cancelled']"/>
+
+                    <field name="state"
+                           widget="statusbar"
+                           options="{
+                               'clickable': 1,
+                               'colors': {
+                                   'new': 'info',
+                                   'offer_received': 'info',
+                                   'offer_accepted': 'success',
+                                   'sold': 'muted',
+                                   'cancelled': 'danger'
+                               }
+                           }"/>
+                </header>
+
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name"
+                                   placeholder="Building Name"
+                                   required="1"/>
+                        </h1>
+                    </div>
+
+                    <notebook>
+
+                        <page string="General" name="general">
+
+                            <group col="4">
+
+                                <group string="General Information">
+                                    <field name="no"/>
+                                    <field name="code"/>
+                                    <field name="description"/>
+                                    <field name="building_type_id"/>
+                                    <field name="postcode"/>
+                                    <field name="date_availability"/>
+                                    <field name="salesperson_id"
+                                           widget="many2one_avatar_user"/>
+                                </group>
+
+                                <group string="Additional Information">
+
+                                    <field name="expected_price"
+                                           widget="monetary"
+                                           options="{'currency_field': 'currency_id'}"/>
+
+                                    <field name="selling_price"
+                                           widget="monetary"
+                                           readonly="1"
+                                           options="{'currency_field': 'currency_id'}"/>
+
+                                    <field name="diff_price"
+                                           readonly="1"
+                                           options="{'currency_field': 'currency_id'}"/>
+
+                                    <field name="bedrooms"/>
+                                    <field name="living_area"/>
+                                    <field name="facades"/>
+                                    <field name="garage"/>
+                                    <field name="garden"/>
+
+                                    <field name="garden_area"
+                                           invisible="not garden"/>
+
+                                    <field name="garden_orientation"
+                                           invisible="not garden"/>
+
+                                </group>
+
+                            </group>
+
+                            <group>
+                                <field name="tag_ids"
+                                       widget="many2many_tags"
+                                       options="{'color_field': 'color'}"/>
+                            </group>
+
+                        </page>
+
+                        <page string="Offers" name="offers">
+
+                            <field name="offer_ids">
+
+                                <list editable="bottom">
+
+                                    <field name="price"
+                                           widget="monetary"
+                                           options="{'currency_field': 'currency_id'}"/>
+
+                                    <field name="partner_id"/>
+                                    <field name="validity"/>
+                                    <field name="date_deadline"/>
+
+                                    <field name="status"
+                                           widget="badge"
+                                           decoration-info="status == 'pending'"
+                                           decoration-success="status == 'accepted'"
+                                           decoration-danger="status == 'refused'"/>
+
+                                    <button name="action_accept"
+                                            type="object"
+                                            icon="fa-check"
+                                            string="Accept"
+                                            invisible="status in ['accepted', 'refused']"/>
+
+                                    <button name="action_refuse"
+                                            type="object"
+                                            icon="fa-times"
+                                            string="Refuse"
+                                            invisible="status in ['accepted', 'refused']"/>
+
+                                </list>
+
+                            </field>
+
+                        </page>
+
+                    </notebook>
+
+                </sheet>
+
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"
+                           widget="mail_followers"/>
+
+                    <field name="message_ids"
+                           widget="mail_thread"/>
+                </div>
+
+            </form>
+        </field>
+    </record>
+
+    <record id="building_view_kanban" model="ir.ui.view">
+        <field name="name">real_estate_management.building.kanban</field>
+        <field name="model">real_estate_management.building</field>
+
+        <field name="arch" type="xml">
+            <kanban default_group_by="building_type_id"
+                    class="o_kanban_small_column real_estate_management_building_kanban">
+
+                <field name="name"/>
+                <field name="state"/>
+                <field name="expected_price"/>
+                <field name="selling_price"/>
+                <field name="diff_price"/>
+                <field name="best_offer"/>
+                <field name="bedrooms"/>
+                <field name="living_area"/>
+                <field name="tag_ids"/>
+                <field name="date_availability"/>
+                <field name="salesperson_id"/>
+
+                <progressbar field="state"
+                             colors='{
+                                 "offer_received": "info",
+                                 "offer_accepted": "success",
+                                 "cancelled": "danger",
+                                 "sold": "muted"
+                             }'/>
+
+                <templates>
+
+                    <t t-name="card">
+
+                        <div class="oe_kanban_global_click d-flex flex-row gap-3">
+
+                            <aside>
+                                <field name="salesperson_id"
+                                       widget="many2one_avatar_user"
+                                       nolabel="1"/>
+                            </aside>
+
+                            <main class="flex-grow-1">
+
+                                <div class="fw-bold fs-5">
+                                    <field name="name"/>
+                                </div>
+
+                                <field name="tag_ids"
+                                       widget="many2many_tags"
+                                       options="{'color_field': 'color'}"/>
+
+                                <div class="d-flex justify-content-between mt-2">
+
+                                    <span class="text-muted">
+                                        <i class="fa fa-home me-1" title="Bedrooms"/>
+                                        <t t-out="record.bedrooms.value"/> beds ·
+                                        <t t-out="record.living_area.value"/> m²
+                                    </span>
+
+                                    <strong class="text-primary">
+                                        <field name="expected_price"
+                                               widget="monetary"
+                                               options="{'currency_field': 'currency_id'}"
+                                               nolabel="1"/>
+                                    </strong>
+
+                                </div>
+
+                                <div t-if="record.best_offer.value"
+                                     class="text-success small">
+
+                                    Best Offer:
+
+                                    <field name="best_offer"
+                                           widget="monetary"
+                                           options="{'currency_field': 'currency_id'}"
+                                           nolabel="1"/>
+
+                                </div>
+
+                                <div class="text-muted small mt-1">
+                                    <field name="date_availability"
+                                           nolabel="1"/>
+                                </div>
+
+                            </main>
+
+                        </div>
+
+                    </t>
+
+                </templates>
+
+            </kanban>
+        </field>
+    </record>
+
+    <record id="building_view_graph" model="ir.ui.view">
+        <field name="name">real_estate_management.building.graph</field>
+        <field name="model">real_estate_management.building</field>
+
+        <field name="arch" type="xml">
+            <graph string="Building Analysis" type="bar">
+                <field name="building_type_id" type="row"/>
+                <field name="expected_price" type="measure"/>
+                <field name="selling_price" type="measure"/>
+                <field name="diff_price" type="measure"/>
+                <field name="best_offer" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="building_view_pivot" model="ir.ui.view">
+        <field name="name">real_estate_management.building.pivot</field>
+        <field name="model">real_estate_management.building</field>
+
+        <field name="arch" type="xml">
+            <pivot string="Building Pivot" display_quantity="1">
+                <field name="building_type_id" type="row"/>
+                <field name="state" type="col"/>
+                <field name="expected_price" type="measure"/>
+                <field name="selling_price" type="measure"/>
+                <field name="diff_price" type="measure"/>
+                <field name="living_area" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="building_view_search" model="ir.ui.view">
+        <field name="name">real_estate_management.building.search</field>
+        <field name="model">real_estate_management.building</field>
+
+        <field name="arch" type="xml">
+            <search string="Search Properties">
+
+                <field name="name"/>
+                <field name="no"/>
+                <field name="code"/>
+
+                <separator/>
+                <filter name="inactive" string="Archived" domain="[('active', '=', False)]"/>
+                <separator/>
+
+                <filter name="filter_new"
+                        string="New"
+                        domain="[('state', '=', 'new')]"/>
+
+                <filter name="filter_offer_received"
+                        string="Offer Received"
+                        domain="[('state', '=', 'offer_received')]"/>
+
+                <filter name="filter_offer_accepted"
+                        string="Offer Accepted"
+                        domain="[('state', '=', 'offer_accepted')]"/>
+
+                <filter name="filter_sold"
+                        string="Sold"
+                        domain="[('state', '=', 'sold')]"/>
+
+                <filter name="filter_cancelled"
+                        string="Cancelled"
+                        domain="[('state', '=', 'cancelled')]"/>
+
+                <separator/>
+
+                <filter name="available"
+                        string="Available"
+                        domain="[('selling_price', '=', 0),
+                                 ('state', 'not in', ['sold', 'cancelled'])]"/>
+
+                <filter name="is_garden"
+                        string="With Garden"
+                        domain="[('garden', '=', True)]"/>
+
+                <filter name="is_not_garden"
+                        string="Without Garden"
+                        domain="[('garden', '=', False)]"/>
+
+                <filter name="has_garage"
+                        string="Has Garage"
+                        domain="[('garage', '=', True)]"/>
+
+                <filter name="my_properties"
+                        string="My Properties"
+                        domain="[('salesperson_id', '=', uid)]"/>
+
+                <group expand="0" string="Group By">
+
+                    <filter name="group_garden"
+                            string="Garden"
+                            context="{'group_by': 'garden'}"/>
+
+                    <filter name="group_state"
+                            string="State"
+                            context="{'group_by': 'state'}"/>
+
+                    <filter name="group_type"
+                            string="Building Type"
+                            context="{'group_by': 'building_type_id'}"/>
+
+                    <filter name="group_by_garden_orientation"
+                            string="Garden Orientation"
+                            context="{'group_by': 'garden_orientation'}"/>
+
+                    <filter name="group_by_bedrooms"
+                            string="Bedrooms"
+                            context="{'group_by': 'bedrooms'}"/>
+
+                    <filter name="group_by_salesperson"
+                            string="Salesperson"
+                            context="{'group_by': 'salesperson_id'}"/>
+
+                    <filter name="group_by_availability"
+                            string="Availability"
+                            context="{'group_by': 'date_availability:month'}"/>
+
+                </group>
+
+            </search>
+        </field>
+    </record>
+
+    <!-- ============================================================
+         BUILDING TYPE VIEWS
+    ============================================================ -->
+    <record id="building_type_view_list" model="ir.ui.view">
+        <field name="name">real_estate_management.building.type.list</field>
+        <field name="model">real_estate_management.building.type</field>
+        <field name="arch" type="xml">
+            <list string="Building Types">
+                <field name="name"/>
+                <field name="building_count" string="Buildings"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="building_type_view_form" model="ir.ui.view">
+        <field name="name">real_estate_management.building.type.form</field>
+        <field name="model">real_estate_management.building.type</field>
+        <field name="arch" type="xml">
+            <form string="Building Type">
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="e.g. Residential, Commercial…"/>
+                        </h1>
+                    </div>
+                    <notebook>
+                        <page string="Buildings" name="buildings">
+                            <field name="building_ids">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="expected_price"/>
+                                    <field name="state"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="building_type_action" model="ir.actions.act_window">
+        <field name="name">Building Types</field>
+        <field name="res_model">real_estate_management.building.type</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Add your first building type!
+            </p>
+        </field>
+    </record>
+
+    <!-- ============================================================
+         BUILDING TAG VIEWS
+    ============================================================ -->
+    <record id="building_tag_view_list" model="ir.ui.view">
+        <field name="name">real_estate_management.building.tag.list</field>
+        <field name="model">real_estate_management.building.tag</field>
+        <field name="arch" type="xml">
+            <list string="Building Tags" editable="bottom">
+                <field name="name"/>
+                <field name="color" widget="color_picker"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="building_tag_view_form" model="ir.ui.view">
+        <field name="name">real_estate_management.building.tag.form</field>
+        <field name="model">real_estate_management.building.tag</field>
+        <field name="arch" type="xml">
+            <form string="Building Tag">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="color" widget="color_picker"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="building_tag_action" model="ir.actions.act_window">
+        <field name="name">Building Tags</field>
+        <field name="res_model">real_estate_management.building.tag</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Add your first building tag!
+            </p>
+        </field>
+    </record>
+
+    <!-- ============================================================
+         BUILDING ACTIONS
+    ============================================================ -->
+    <record id="building_action" model="ir.actions.act_window">
+        <field name="name">Buildings</field>
+        <field name="res_model">real_estate_management.building</field>
+        <field name="view_mode">list,kanban,form,graph,pivot</field>
+        <field name="search_view_id" ref="building_view_search"/>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first building record!
+            </p>
+            <p>
+                Track all buildings, manage their units/status, and link options/offers.
+            </p>
+        </field>
+    </record>
+
+    <record id="building_action_all" model="ir.actions.act_window">
+        <field name="name">All Buildings</field>
+        <field name="res_model">real_estate_management.building</field>
+        <field name="view_mode">list,kanban,form,graph,pivot</field>
+        <field name="search_view_id" ref="building_view_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No buildings found.
+            </p>
+        </field>
+    </record>
+
+    <!-- ============================================================
+         MENU ITEMS
+    ============================================================ -->
+    <menuitem id="buildings_menu"
+              name="Buildings"
+              parent="real_estate_root_menu"
+              action="building_action"
+              sequence="15"/>
+
+    <menuitem id="all_buildings_menu"
+              name="All Buildings"
+              parent="real_estate_root_menu"
+              action="building_action_all"
+              sequence="25"/>
+
+    <menuitem id="building_types_menu"
+              name="Building Types"
+              parent="configuration_menu"
+              action="building_type_action"
+              sequence="25"/>
+
+    <menuitem id="building_tags_menu"
+              name="Building Tags"
+              parent="configuration_menu"
+              action="building_tag_action"
+              sequence="35"/>
+
+</odoo>

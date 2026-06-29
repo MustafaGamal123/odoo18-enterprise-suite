@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    views/library_category_views.xml
+    Category views: List, Form (with hierarchy), Kanban, Search
+-->
+<odoo>
+
+    <!-- ══ List View ════════════════════════════════════════════════════════ -->
+    <record id="view_library_category_list" model="ir.ui.view">
+        <field name="name">library.category.list</field>
+        <field name="model">library.category</field>
+        <field name="arch" type="xml">
+            <list string="Categories">
+                <field name="complete_name" string="Category"/>
+                <field name="parent_id" optional="show"/>
+                <field name="book_count" string="Books"/>
+                <field name="active" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ══ Form View ════════════════════════════════════════════════════════ -->
+    <record id="view_library_category_form" model="ir.ui.view">
+        <field name="name">library.category.form</field>
+        <field name="model">library.category</field>
+        <field name="arch" type="xml">
+            <form string="Book Category">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button type="object" name="action_view_category_books"
+                                class="oe_stat_button" icon="fa-book">
+                            <field name="book_count" widget="statinfo" string="Books"/>
+                        </button>
+                    </div>
+
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="Category Name..."/></h1>
+                    </div>
+
+                    <group>
+                        <group>
+                            <field name="parent_id" options="{'no_create': True}"/>
+                            <field name="complete_name" readonly="1"/>
+                            <field name="color" widget="color_picker"/>
+                        </group>
+                        <group>
+                            <field name="active" widget="boolean_toggle"/>
+                        </group>
+                    </group>
+
+                    <group string="Description">
+                        <field name="description" nolabel="1"
+                               placeholder="Describe this category..."/>
+                    </group>
+
+                    <notebook>
+                        <page string="Sub-categories" name="children">
+                            <field name="child_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="book_count" string="Books"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Books" name="books">
+                            <field name="book_ids" readonly="1">
+                                <list>
+                                    <field name="name" string="Title"/>
+                                    <field name="author_ids" widget="many2many_tags"/>
+                                    <field name="state" widget="badge"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ══ Search View ══════════════════════════════════════════════════════ -->
+    <record id="view_library_category_search" model="ir.ui.view">
+        <field name="name">library.category.search</field>
+        <field name="model">library.category</field>
+        <field name="arch" type="xml">
+            <search string="Search Categories">
+                <field name="name" string="Category Name"/>
+                <field name="parent_id" string="Parent Category"/>
+                <filter string="Top-Level" name="filter_top"
+                        domain="[('parent_id', '=', False)]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Parent" name="group_parent"
+                            context="{'group_by': 'parent_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- ══ Window Action ════════════════════════════════════════════════════ -->
+    <record id="action_library_category" model="ir.actions.act_window">
+        <field name="name">Categories</field>
+        <field name="res_model">library.category</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_library_category_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first book category!
+            </p>
+        </field>
+    </record>
+
+</odoo>

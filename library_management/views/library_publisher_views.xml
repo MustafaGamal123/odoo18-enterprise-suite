@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    views/library_publisher_views.xml
+    Publisher views: List, Form, Search
+-->
+<odoo>
+
+    <record id="view_library_publisher_list" model="ir.ui.view">
+        <field name="name">library.publisher.list</field>
+        <field name="model">library.publisher</field>
+        <field name="arch" type="xml">
+            <list string="Publishers">
+                <field name="name"/>
+                <field name="email" widget="email" optional="show"/>
+                <field name="phone" optional="show"/>
+                <field name="website" widget="url" optional="show"/>
+                <field name="country_id" optional="show"/>
+                <field name="book_count" string="Books"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_library_publisher_form" model="ir.ui.view">
+        <field name="name">library.publisher.form</field>
+        <field name="model">library.publisher</field>
+        <field name="arch" type="xml">
+            <form string="Publisher">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button type="object" name="action_view_publisher_books"
+                                class="oe_stat_button" icon="fa-book">
+                            <field name="book_count" widget="statinfo" string="Published Books"/>
+                        </button>
+                    </div>
+
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="Publisher Name..."/></h1>
+                    </div>
+
+                    <group>
+                        <group string="Contact Details">
+                            <field name="email" widget="email"/>
+                            <field name="phone" widget="phone"/>
+                            <field name="website" widget="url"/>
+                            <field name="country_id" options="{'no_create': True}"/>
+                        </group>
+                        <group string="Status">
+                            <field name="active" widget="boolean_toggle"/>
+                        </group>
+                    </group>
+
+                    <group string="Address">
+                        <field name="address" nolabel="1"
+                               placeholder="Publisher's mailing address..."/>
+                    </group>
+
+                    <group string="Notes">
+                        <field name="notes" nolabel="1" placeholder="Additional notes..."/>
+                    </group>
+
+                    <notebook>
+                        <page string="Published Books" name="books">
+                            <field name="book_ids" readonly="1">
+                                <list>
+                                    <field name="name" string="Title"/>
+                                    <field name="isbn"/>
+                                    <field name="year_published"/>
+                                    <field name="state" widget="badge"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_library_publisher_search" model="ir.ui.view">
+        <field name="name">library.publisher.search</field>
+        <field name="model">library.publisher</field>
+        <field name="arch" type="xml">
+            <search string="Search Publishers">
+                <field name="name" string="Publisher Name"/>
+                <field name="country_id" string="Country"/>
+                <group expand="0" string="Group By">
+                    <filter string="Country" name="group_country"
+                            context="{'group_by': 'country_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_library_publisher" model="ir.actions.act_window">
+        <field name="name">Publishers</field>
+        <field name="res_model">library.publisher</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Add your first publisher!
+            </p>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,16 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_property_user,access.property.user,model_real_estate_management_property,base.group_user,1,1,1,1
+access_model_b_user,access.model.b.user,model_real_estate_management_model_b,base.group_user,1,1,1,1
+access_model_c_user,access.model.c.user,model_real_estate_management_model_c,base.group_user,1,1,1,1
+access_model_d_user,access.model.d.user,model_real_estate_management_model_d,base.group_user,1,1,1,1
+access_property_type_user,access.property.type.user,model_real_estate_management_property_type,base.group_user,1,1,1,1
+access_property_tag_user,access.property.tag.user,model_real_estate_management_property_tag,base.group_user,1,1,1,1
+access_property_offer_user,access.property.offer.user,model_real_estate_management_property_offer,base.group_user,1,1,1,1
+access_owner,access_owner,model_real_estate_management_owner,base.group_user,1,1,1,1
+access_property_line,access_property_line,model_real_estate_management_property_line,base.group_user,1,1,1,1
+access_client,access_client,model_real_estate_management_client,base.group_user,1,1,1,1
+access_building,access_building,model_real_estate_management_building,base.group_user,1,1,1,1
+access_building_type,access_building_type,model_real_estate_management_building_type,base.group_user,1,1,1,1
+access_building_tag,access_building_tag,model_real_estate_management_building_tag,base.group_user,1,1,1,1
+access_building_offer,access_building_offer,model_real_estate_management_building_offer,base.group_user,1,1,1,1
+access_property_state_wizard_user,access.property.state.wizard.user,model_real_estate_management_property_state_wizard,base.group_user,1,1,1,1

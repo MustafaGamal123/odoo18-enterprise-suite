@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="action_report_prescription" model="ir.actions.report">
+        <field name="name">Prescription Report</field>
+        <field name="model">hospital.prescription</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">hospital_management.report_prescription</field>
+        <field name="report_file">hospital_management.report_prescription</field>
+        <field name="print_report_name">'Prescription_%s' % (object.name)</field>
+        <field name="binding_model_id" ref="model_hospital_prescription"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_prescription">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <div class="text-center">
+                            <h2><strong>MEDICAL PRESCRIPTION</strong></h2>
+                        </div>
+                        
+                        <div class="row mt32 mb32">
+                            <div class="col-6">
+                                <strong>Ref:</strong> <span t-field="doc.name"/><br/>
+                                <strong>Date:</strong> <span t-field="doc.date"/><br/>
+                                <strong>Valid Until:</strong> <span t-field="doc.valid_until"/><br/>
+                            </div>
+                            <div class="col-6 text-right">
+                                <strong>Doctor:</strong> Dr. <span t-field="doc.doctor_id.name"/><br/>
+                                <strong>Patient:</strong> <span t-field="doc.patient_id.name"/> (Age: <span t-field="doc.patient_age"/>)<br/>
+                            </div>
+                        </div>
+
+                        <div class="row mt32">
+                            <div class="col-12">
+                                <table class="table table-sm table-bordered">
+                                    <thead style="background-color: #f2f2f2;">
+                                        <tr>
+                                            <th>Medicine</th>
+                                            <th>Form</th>
+                                            <th>Strength</th>
+                                            <th>Dosage</th>
+                                            <th>Frequency</th>
+                                            <th>Duration</th>
+                                            <th>Instructions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-foreach="doc.medicine_line_ids" t-as="line">
+                                            <tr>
+                                                <td><span t-field="line.medicine_id.name"/></td>
+                                                <td><span t-field="line.dosage_form"/></td>
+                                                <td><span t-field="line.strength"/></td>
+                                                <td><span t-field="line.dosage"/></td>
+                                                <td><span t-field="line.frequency"/></td>
+                                                <td><span t-field="line.duration"/> days</td>
+                                                <td><span t-field="line.instructions"/></td>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="row mt32" t-if="doc.notes">
+                            <div class="col-12">
+                                <strong>Additional Notes:</strong>
+                                <p t-field="doc.notes"/>
+                            </div>
+                        </div>
+                        
+                        <div class="row mt64">
+                            <div class="col-8"></div>
+                            <div class="col-4 text-center">
+                                _______________________<br/>
+                                <strong>Doctor's Signature</strong>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+</odoo>

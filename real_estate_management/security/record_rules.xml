@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data noupdate="1">
+        <!--
+            RECORD RULES — Unit 6 (Videos 55-58)
+            =====================================
+            Record rules apply an automatic domain filter on top of
+            ir.model.access rights. Even if a group has full CRUD on a
+            model, the record rule restricts WHICH records they can see.
+
+            Two-tier pattern used here:
+              • group_property_user  → sees only their own records
+                                       (salesperson_id = current user)
+              • group_property_manager → sees everything (no domain filter)
+
+            noupdate="1" → rules are not re-applied on module upgrade once
+            an admin has customised them.
+        -->
+
+        <!-- ============================================================
+             PROPERTY — User Rule
+             A standard Real Estate User can only read/write/delete
+             properties where they are the salesperson.
+        ============================================================ -->
+        <record id="rule_property_user_own" model="ir.rule">
+            <field name="name">Property: User sees own listings</field>
+            <field name="model_id" ref="model_real_estate_management_property"/>
+            <field name="domain_force">[('salesperson_id', '=', user.id)]</field>
+            <field name="groups" eval="[(4, ref('real_estate_management.group_property_user'))]"/>
+            <field name="perm_read"   eval="True"/>
+            <field name="perm_write"  eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+
+        <!-- ============================================================
+             PROPERTY — Manager Rule
+             Managers bypass all restrictions — domain is always True.
+        ============================================================ -->
+        <record id="rule_property_manager_all" model="ir.rule">
+            <field name="name">Property: Manager sees all</field>
+            <field name="model_id" ref="model_real_estate_management_property"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('real_estate_management.group_property_manager'))]"/>
+            <field name="perm_read"   eval="True"/>
+            <field name="perm_write"  eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+
+        <!-- ============================================================
+             BUILDING — User Rule
+             Same pattern for the Building model.
+        ============================================================ -->
+        <record id="rule_building_user_own" model="ir.rule">
+            <field name="name">Building: User sees own listings</field>
+            <field name="model_id" ref="model_real_estate_management_building"/>
+            <field name="domain_force">[('salesperson_id', '=', user.id)]</field>
+            <field name="groups" eval="[(4, ref('real_estate_management.group_property_user'))]"/>
+            <field name="perm_read"   eval="True"/>
+            <field name="perm_write"  eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+
+        <!-- ============================================================
+             BUILDING — Manager Rule
+        ============================================================ -->
+        <record id="rule_building_manager_all" model="ir.rule">
+            <field name="name">Building: Manager sees all</field>
+            <field name="model_id" ref="model_real_estate_management_building"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('real_estate_management.group_property_manager'))]"/>
+            <field name="perm_read"   eval="True"/>
+            <field name="perm_write"  eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+
+        <!-- ============================================================
+             OWNER — User Rule
+             Users see only owners linked to their own properties.
+        ============================================================ -->
+        <record id="rule_owner_user_own" model="ir.rule">
+            <field name="name">Owner: User sees owners of their properties</field>
+            <field name="model_id" ref="model_real_estate_management_owner"/>
+            <field name="domain_force">[
+                '|',
+                ('property_ids.salesperson_id', '=', user.id),
+                ('property_ids', '=', False)
+            ]</field>
+            <field name="groups" eval="[(4, ref('real_estate_management.group_property_user'))]"/>
+            <field name="perm_read"   eval="True"/>
+            <field name="perm_write"  eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <!-- ============================================================
+             OWNER — Manager Rule
+        ============================================================ -->
+        <record id="rule_owner_manager_all" model="ir.rule">
+            <field name="name">Owner: Manager sees all</field>
+            <field name="model_id" ref="model_real_estate_management_owner"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('real_estate_management.group_property_manager'))]"/>
+            <field name="perm_read"   eval="True"/>
+            <field name="perm_write"  eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+
+    </data>
+</odoo>

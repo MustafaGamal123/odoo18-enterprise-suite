@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Appointment Wizard Form View -->
+    <record id="view_appointment_wizard_form" model="ir.ui.view">
+        <field name="name">hospital.appointment.wizard.form</field>
+        <field name="model">hospital.appointment.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Create Appointment">
+                <group>
+                    <field name="patient_id"/>
+                    <field name="doctor_id"/>
+                    <field name="hospital_id"/>
+                    <field name="appointment_date"/>
+                </group>
+                <footer>
+                    <button string="Create Appointment" name="action_create_appointment" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Appointment Wizard Action -->
+    <record id="action_appointment_wizard" model="ir.actions.act_window">
+        <field name="name">Create Appointment</field>
+        <field name="res_model">hospital.appointment.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- Add menu item for wizard under appointments -->
+    <menuitem id="menu_create_appointment"
+              name="Quick Appointment"
+              parent="menu_hospital_appointment_root"
+              action="action_appointment_wizard"
+              sequence="20"/>
+
+</odoo>

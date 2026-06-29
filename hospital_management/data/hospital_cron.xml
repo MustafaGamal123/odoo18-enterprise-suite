@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- ========================= -->
+        <!-- Cron 1: No-show handler -->
+        <!-- ========================= -->
+        <record id="cron_auto_cancel_no_show" model="ir.cron">
+            <field name="name">Hospital: Auto mark no-show appointments</field>
+            <field name="model_id" ref="hospital_management.model_hospital_appointment"/>
+            <field name="state">code</field>
+
+            <field name="code">
+appointments = model.search([
+    ('state', 'in', ['waiting', 'confirmed']),
+    ('appointment_date', '&lt;', datetime.now() - timedelta(hours=2)),
+])
+
+if appointments:
+    appointments.write({'state': 'no_show'})
+            </field>
+
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="active">True</field>
+
+            <field name="nextcall"
+                   eval="(datetime.now() + timedelta(hours=1)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        </record>
+
+
+        <!-- ========================= -->
+        <!-- Cron 2: Follow-up emails -->
+        <!-- ========================= -->
+        <record id="cron_follow_up_reminders" model="ir.cron">
+            <field name="name">Hospital: Send follow-up appointment reminders</field>
+            <field name="model_id" ref="hospital_management.model_hospital_appointment"/>
+            <field name="state">code</field>
+
+            <field name="code">
+tomorrow = (datetime.now() + timedelta(days=1)).date()
+
+appointments = model.search([
+    ('state', 'in', ['waiting', 'confirmed']),
+    ('appointment_date', '&gt;=', datetime.combine(tomorrow, datetime.min.time())),
+    ('appointment_date', '&lt;=', datetime.combine(tomorrow, datetime.max.time())),
+])
+
+for apt in appointments:
+    if apt.patient_id.email:
+        template = env.ref(
+            'hospital_management.email_template_appointment_confirmed',
+            raise_if_not_found=False
+        )
+        if template:
+            template.send_mail(apt.id, force_send=True)
+            </field>
+
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="active">True</field>
+
+            <field name="nextcall"
+                   eval="(datetime.now() + timedelta(hours=2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        </record>
+
+    </data>
+</odoo>

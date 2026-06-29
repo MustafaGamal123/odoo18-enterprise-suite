@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Prescription Form View -->
+    <record id="view_prescription_form" model="ir.ui.view">
+        <field name="name">hospital.prescription.form</field>
+        <field name="model">hospital.prescription</field>
+        <field name="arch" type="xml">
+            <form string="Prescription">
+                <header>
+                    <button name="action_confirm" type="object" string="Confirm"
+                            class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_dispense" type="object" string="Dispense"
+                            class="btn-success" invisible="state != 'confirmed'"/>
+                    <button name="action_print_prescription" type="object" string="Print"
+                            class="btn-secondary" invisible="state == 'draft'"/>
+                    <button name="action_cancel" type="object" string="Cancel"
+                            class="btn-danger" invisible="state in ('dispensed', 'cancelled')"/>
+                    <button name="action_draft" type="object" string="Reset to Draft"
+                            invisible="state != 'cancelled'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,confirmed,dispensed"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="True"/></h1>
+                    </div>
+                    <group>
+                        <group string="Patient &amp; Doctor">
+                            <field name="patient_id"/>
+                            <field name="doctor_id"/>
+                            <field name="appointment_id"/>
+                            <field name="hospital_id"/>
+                        </group>
+                        <group string="Dates">
+                            <field name="date"/>
+                            <field name="valid_until"/>
+                        </group>
+                    </group>
+                    
+                    <notebook>
+                        <page string="Medicines">
+                            <field name="medicine_line_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="medicine_id"/>
+                                    <field name="dosage_form"/>
+                                    <field name="strength"/>
+                                    <field name="dosage"/>
+                                    <field name="frequency"/>
+                                    <field name="route"/>
+                                    <field name="duration"/>
+                                    <field name="quantity"/>
+                                    <field name="instructions"/>
+                                    <field name="unit_price" invisible="1"/>
+                                    <field name="subtotal" invisible="1"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Medical Notes">
+                            <group>
+                                <field name="diagnosis"/>
+                                <field name="notes" placeholder="Additional instructions for patient or pharmacist..."/>
+                            </group>
+                        </page>
+                        <page string="Patient Details">
+                            <group>
+                                <group>
+                                    <field name="patient_age" readonly="1"/>
+                                    <field name="patient_gender" readonly="1"/>
+                                </group>
+                                <group>
+                                    <field name="patient_blood_group" readonly="1"/>
+                                    <field name="patient_allergies" readonly="1"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Prescription Tree View -->
+    <record id="view_prescription_tree" model="ir.ui.view">
+        <field name="name">hospital.prescription.tree</field>
+        <field name="model">hospital.prescription</field>
+        <field name="arch" type="xml">
+            <list string="Prescriptions"
+                  decoration-info="state == 'draft'"
+                  decoration-success="state == 'dispensed'"
+                  decoration-warning="state == 'confirmed'"
+                  decoration-danger="state in ('cancelled', 'expired')">
+                <field name="name"/>
+                <field name="patient_id"/>
+                <field name="doctor_id"/>
+                <field name="date"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'draft'"
+                       decoration-success="state == 'dispensed'"
+                       decoration-warning="state == 'confirmed'"
+                       decoration-danger="state in ('cancelled', 'expired')"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Prescription Search View -->
+    <record id="view_prescription_search" model="ir.ui.view">
+        <field name="name">hospital.prescription.search</field>
+        <field name="model">hospital.prescription</field>
+        <field name="arch" type="xml">
+            <search string="Search Prescriptions">
+                <field name="name"/>
+                <field name="patient_id"/>
+                <field name="doctor_id"/>
+                <group expand="0" string="Group By">
+                    <filter string="Patient" name="grp_patient" context="{'group_by': 'patient_id'}"/>
+                    <filter string="Doctor" name="grp_doctor" context="{'group_by': 'doctor_id'}"/>
+                    <filter string="Status" name="grp_state" context="{'group_by': 'state'}"/>
+                    <filter string="Date" name="grp_date" context="{'group_by': 'date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Prescription Action -->
+    <record id="action_prescription" model="ir.actions.act_window">
+        <field name="name">Prescriptions</field>
+        <field name="res_model">hospital.prescription</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>

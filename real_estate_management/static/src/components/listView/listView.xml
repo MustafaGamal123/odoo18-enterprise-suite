@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    OWL XML Template — Custom Property List View
+    =============================================
+    - Wrap everything inside <templates xml:space="preserve"> (Odoo convention).
+    - Each screen is a <t t-name="module.TemplateName"> block.
+    - t-name MUST match static template in listView.js → "real_estate_management.ListView"
+    - t-esc  → print escaped text
+    - t-on-click → DOM event handler (calls a method on the JS class)
+    - t-foreach → loop (like v-for in Vue)
+    - t-att-class → dynamic CSS class
+-->
+<templates xml:space="preserve">
+
+    <t t-name="real_estate_management.ListView">
+        <!--
+            Layout = standard Odoo backend frame.
+            We pass display="display" (getter from JS) to enable the control panel.
+        -->
+        <div class="o_real_estate_management_list_view">
+            <Layout display="display">
+                <!-- Extra buttons in the control panel (top-right area) -->
+                <t t-set-slot="control-panel-create-button">
+                    <button
+                        class="btn btn-secondary me-2"
+                        t-on-click="() => this.loadProperties()"
+                        title="Reload data from server">
+                        <i class="fa fa-refresh"/> Refresh
+                    </button>
+                    <button
+                        class="btn btn-primary"
+                        t-on-click="() => this.printAllVisible()"
+                        t-att-disabled="filteredProperties.length === 0">
+                        <i class="fa fa-print"/> Print Visible
+                    </button>
+
+                </t>
+
+                <!-- Main content area -->
+        <div t-ref="myScrollArea" class="o_real_estate_management_list_view_content container-fluid py-3 scroll-container">
+                    <!-- Page title -->
+                    <div class="o_real_estate_management_list_view_header mb-3">
+                        <h2 class="mb-1">
+                            <i class="fa fa-building-o me-2"/>
+                            Custom Property List (OWL Client Action)
+                        </h2>
+                        <p class="text-muted mb-0">
+                            This screen is built with OWL — not the standard Odoo list view.
+                        </p>
+                    </div>
+
+                    <!-- Search bar -->
+                    <div class="o_real_estate_management_list_view_search mb-3">
+                        <input
+                            type="text"
+                            class="form-control"
+                            placeholder="Search by title, reference, or postcode..."
+                            t-model="state.search"/>
+                    </div>
+
+                    <!-- Loading spinner -->
+                    <div t-if="state.loading" class="text-center py-5">
+                        <i class="fa fa-spinner fa-spin fa-2x text-primary"/>
+                        <p class="mt-2 text-muted">Loading properties...</p>
+                    </div>
+
+                    <!-- Empty state -->
+                    <div
+                        t-elif="filteredProperties.length === 0"
+                        class="alert alert-info">
+                        No properties found.
+                    </div>
+
+                    <!-- Custom card grid (our bespoke UI) -->
+                    <div t-else="" class="row g-3">
+                        <!--
+                            t-foreach="filteredProperties" → loop over JS getter
+                            t-as="prop"                     → loop variable name
+                            t-key="prop.id"                 → unique key for OWL diffing
+                        -->
+                        <div
+                            t-foreach="filteredProperties"
+                            t-as="prop"
+                            t-key="prop.id"
+                            class="col-12 col-md-6 col-xl-4">
+                            <div class="card o_real_estate_management_property_card h-100 shadow-sm">
+                                <div class="card-body">
+                                    <!-- Header row: ref + state badge -->
+                                    <div class="d-flex justify-content-between align-items-start mb-2">
+                                        <span class="fw-bold text-primary" t-esc="prop.ref"/>
+                                        <span
+                                            t-attf-class="badge {{ stateBadgeClass(prop.state) }}"
+                                            t-esc="prop.state"/>
+                                    </div>
+
+                                    <!-- Title -->
+                                    <h5 class="card-title" t-esc="prop.name"/>
+
+                                    <!-- Details -->
+                                    <ul class="list-unstyled small mb-3 o_real_estate_management_property_details">
+                                        <li t-if="prop.postcode">
+                                            <i class="fa fa-map-marker me-1"/>
+                                            Postcode: <t t-esc="prop.postcode"/>
+                                        </li>
+                                        <li>
+                                            <i class="fa fa-bed me-1"/>
+                                            Bedrooms: <t t-esc="prop.bedrooms"/>
+                                            <span class="ms-2">
+                                                | Area: <t t-esc="prop.living_area"/> m²
+                                            </span>
+                                        </li>
+                                        <li>
+                                            <i class="fa fa-money me-1"/>
+                                            Expected: <t t-esc="prop.expected_price"/>
+                                            | Selling: <t t-esc="prop.selling_price"/>
+                                        </li>
+                                        <li t-if="prop.owner_id">
+                                            <i class="fa fa-user me-1"/>
+                                            Owner: <t t-esc="formatMany2one(prop.owner_id)"/>
+                                        </li>
+                                        <li t-if="prop.salesperson_id">
+                                            <i class="fa fa-user-circle me-1"/>
+                                            Salesperson:
+                                            <t t-esc="formatMany2one(prop.salesperson_id)"/>
+                                        </li>
+                                    </ul>
+
+                                    <!-- Action buttons -->
+                                    <div class="d-flex gap-2">
+                                        <button
+                                            class="btn btn-sm btn-outline-primary flex-grow-1"
+                                            t-on-click="() => this.openPropertyForm(prop.id)">
+                                            <i class="fa fa-external-link"/> Open Form
+                                        </button>
+                                        <button
+                                            class="btn btn-sm btn-outline-success"
+                                            t-on-click="() => this.printProperty(prop.id)"
+                                            title="Print Excel">
+                                            <i class="fa fa-print"/>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Footer counter -->
+                    <div t-if="!state.loading and filteredProperties.length > 0" class="mt-3 text-muted small">
+                        Showing <t t-esc="filteredProperties.length"/> property/properties
+                    </div>
+                </div>
+            </Layout>
+        </div>
+    </t>
+
+</templates>

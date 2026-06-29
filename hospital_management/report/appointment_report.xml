@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="action_report_appointment" model="ir.actions.report">
+        <field name="name">Appointment Details</field>
+        <field name="model">hospital.appointment</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">hospital_management.report_appointment</field>
+        <field name="report_file">hospital_management.report_appointment</field>
+        <field name="print_report_name">'Appointment_%s' % (object.name)</field>
+        <field name="binding_model_id" ref="model_hospital_appointment"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_appointment">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>Appointment Details - <span t-field="doc.name"/></h2>
+                        
+                        <div class="row mt32 mb32">
+                            <div class="col-6">
+                                <strong>Patient:</strong> <span t-field="doc.patient_id.name"/><br/>
+                                <strong>Age:</strong> <span t-field="doc.patient_age"/><br/>
+                                <strong>Gender:</strong> <span t-field="doc.patient_gender"/><br/>
+                            </div>
+                            <div class="col-6">
+                                <strong>Doctor:</strong> Dr. <span t-field="doc.doctor_id.name"/><br/>
+                                <strong>Specialization:</strong> <span t-field="doc.doctor_specialization"/><br/>
+                                <strong>Date &amp; Time:</strong> <span t-field="doc.appointment_date"/><br/>
+                            </div>
+                        </div>
+
+                        <div class="row mt32">
+                            <div class="col-12">
+                                <h4>Medical Information</h4>
+                                <strong>Chief Complaint:</strong>
+                                <p t-field="doc.chief_complaint"/>
+                                
+                                <strong>Symptoms:</strong>
+                                <p t-field="doc.symptoms"/>
+
+                                <strong>Diagnosis:</strong>
+                                <p t-field="doc.diagnosis"/>
+                            </div>
+                        </div>
+
+                        <div class="row mt32" t-if="doc.notes">
+                            <div class="col-12">
+                                <h4>Doctor Notes</h4>
+                                <p t-field="doc.notes"/>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+</odoo>

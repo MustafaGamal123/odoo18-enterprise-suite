@@ -1,0 +1,1 @@
+odoo-bin -c odoo.conf -d odoo18_db -u app_one,todo_management

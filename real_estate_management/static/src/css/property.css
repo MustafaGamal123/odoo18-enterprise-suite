@@ -1,0 +1,283 @@
+/* ==========================================================================
+   Real Estate Management — Property module styles
+   Scoped to list / form / kanban classes to avoid affecting other views.
+   ========================================================================== */
+
+:root {
+    --app-one-primary: #1b4965;
+    --app-one-primary-dark: #0f2d44;
+    --app-one-accent: #7bd3ea;
+    --app-one-accent-soft: #bee9f7;
+    --app-one-success: #2d6a4f;
+    --app-one-warning: #e9a319;
+    --app-one-danger: #c1121f;
+    --app-one-surface: #f4f8fb;
+    --app-one-border: #d0dde8;
+    --app-one-text: #1a2b3c;
+    --app-one-text-muted: #5c6f82;
+    --app-one-radius: 6px;
+    --app-one-shadow: 0 2px 8px rgba(15, 45, 68, 0.08);
+    --app-one-transition: 0.2s ease;
+}
+
+/* --------------------------------------------------------------------------
+   List view
+   -------------------------------------------------------------------------- */
+
+.header_custom .o_list_renderer {
+    border: 1px solid var(--app-one-border);
+    border-radius: var(--app-one-radius);
+    box-shadow: var(--app-one-shadow);
+    overflow: hidden;
+    background: #fff;
+}
+
+.header_custom .o_list_table {
+    --ListRenderer-thead-bg-color: var(--app-one-primary);
+    --ListRenderer-thead-bg-active-color: var(--app-one-primary-dark);
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+/* Header row */
+.header_custom .o_list_table thead > tr > th {
+    color: #fff !important;
+    font-weight: 600;
+    font-size: 0.8125rem;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    border: none !important;
+    border-bottom: 2px solid var(--app-one-accent) !important;
+    padding: 0.75rem 0.65rem !important;
+    vertical-align: middle;
+    white-space: nowrap;
+    transition: background-color var(--app-one-transition);
+}
+
+.header_custom .o_list_table thead > tr > th:hover {
+    background-color: var(--app-one-primary-dark) !important;
+}
+
+.header_custom .o_list_table thead > tr > th .o_list_sortable_caret,
+.header_custom .o_list_table thead > tr > th .oi-settings-adjust {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+/* Column-specific header accents */
+.header_custom .o_list_table thead > tr > th[data-name="name"] {
+    background: linear-gradient(135deg, var(--app-one-primary) 0%, #2a5f7a 100%) !important;
+    min-width: 180px;
+}
+
+.header_custom .o_list_table thead > tr > th[data-name="property_type_id"] {
+    background-color: var(--app-one-accent) !important;
+    color: var(--app-one-primary-dark) !important;
+    text-align: center !important;
+    min-width: 120px;
+}
+
+.header_custom .o_list_table thead > tr > th[data-name="property_type_id"]:hover {
+    background-color: #5ec4de !important;
+}
+
+.header_custom .o_list_table thead > tr > th[data-name="expected_price"],
+.header_custom .o_list_table thead > tr > th[data-name="selling_price"],
+.header_custom .o_list_table thead > tr > th[data-name="best_offer"],
+.header_custom .o_list_table thead > tr > th[data-name="diff_price"] {
+    text-align: right !important;
+    min-width: 110px;
+}
+
+.header_custom .o_list_table thead > tr > th[data-name="expected_price"] {
+    border-left: 3px solid var(--app-one-accent) !important;
+}
+
+.header_custom .o_list_table thead > tr > th[data-name="bedrooms"],
+.header_custom .o_list_table thead > tr > th[data-name="living_area"] {
+    text-align: center !important;
+}
+
+/* Selector & utility columns */
+.header_custom .o_list_table thead > tr > th.o_list_record_selector,
+.header_custom .o_list_table thead > tr > th.o_list_controller {
+    background-color: var(--app-one-primary-dark) !important;
+    width: 40px !important;
+}
+
+/* Body rows */
+.header_custom .o_list_table tbody > tr.o_data_row {
+    transition: background-color var(--app-one-transition);
+}
+
+.header_custom .o_list_table tbody > tr.o_data_row:hover > td {
+    background-color: var(--app-one-surface) !important;
+}
+
+.header_custom .o_list_table tbody > tr.o_data_row > td {
+    padding: 0.55rem 0.65rem !important;
+    border-color: var(--app-one-border) !important;
+    color: var(--app-one-text);
+    font-size: 0.875rem;
+}
+
+.header_custom .o_list_table tbody > tr.o_data_row > td[name="name"] {
+    font-weight: 600;
+    color: var(--app-one-primary);
+}
+
+.header_custom .o_list_table tbody > tr.o_data_row > td[name="expected_price"],
+.header_custom .o_list_table tbody > tr.o_data_row > td[name="selling_price"],
+.header_custom .o_list_table tbody > tr.o_data_row > td[name="best_offer"],
+.header_custom .o_list_table tbody > tr.o_data_row > td[name="diff_price"] {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+}
+
+.header_custom .o_list_table tbody > tr.o_data_row > td[name="expected_price"] {
+    color: var(--app-one-primary);
+}
+
+.header_custom .o_list_table tbody > tr.o_data_row > td[name="best_offer"] {
+    color: var(--app-one-success);
+}
+
+.header_custom .o_list_table tbody > tr.o_data_row > td[name="selling_price"]:not(:empty) {
+    color: var(--app-one-warning);
+}
+
+/* Odoo row decorations (state) — subtle left border */
+.header_custom .o_list_table tbody > tr.table-success {
+    box-shadow: inset 4px 0 0 var(--app-one-success);
+}
+
+.header_custom .o_list_table tbody > tr.table-danger {
+    box-shadow: inset 4px 0 0 var(--app-one-danger);
+}
+
+.header_custom .o_list_table tbody > tr.table-info {
+    box-shadow: inset 4px 0 0 var(--app-one-accent);
+}
+
+.header_custom .o_list_table tbody > tr.text-muted {
+    opacity: 0.72;
+}
+
+/* Footer aggregates */
+.header_custom .o_list_table tfoot.o_list_footer td {
+    background-color: var(--app-one-surface) !important;
+    font-weight: 600;
+    color: var(--app-one-primary);
+    border-top: 2px solid var(--app-one-border) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Form view
+   -------------------------------------------------------------------------- */
+
+.real_estate_management_property_form .oe_title h1 {
+    color: var(--app-one-primary);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.real_estate_management_property_form .oe_title h1 input,
+.real_estate_management_property_form .oe_title h1 .o_field_char {
+    color: inherit;
+}
+
+.real_estate_management_property_form header .o_statusbar_status .o_arrow_button_current,
+.real_estate_management_property_form header .o_statusbar_status .o_arrow_button.btn-primary {
+    background-color: var(--app-one-primary) !important;
+    border-color: var(--app-one-primary) !important;
+}
+
+.real_estate_management_property_form .o_group .o_horizontal_separator {
+    color: var(--app-one-primary);
+    font-weight: 600;
+    border-bottom-color: var(--app-one-accent);
+}
+
+.real_estate_management_property_form .o_notebook .nav-link.active {
+    color: var(--app-one-primary);
+    border-bottom-color: var(--app-one-accent);
+    font-weight: 600;
+}
+
+.real_estate_management_property_form .o_field_widget[name="expected_price"] input,
+.real_estate_management_property_form .o_field_widget[name="selling_price"] input,
+.real_estate_management_property_form .o_field_widget[name="best_offer"] input,
+.real_estate_management_property_form .o_field_widget[name="diff_price"] input {
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+}
+
+/* Offers tab — nested list */
+.real_estate_management_property_form .o_field_one2many[name="offer_ids"] .o_list_table thead > tr > th {
+    background-color: var(--app-one-surface) !important;
+    color: var(--app-one-primary) !important;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    border-bottom: 2px solid var(--app-one-accent) !important;
+}
+
+.real_estate_management_property_form .o_field_one2many[name="offer_ids"] .o_list_table tbody > tr.table-success {
+    background-color: rgba(45, 106, 79, 0.06);
+}
+
+.real_estate_management_property_form .o_field_one2many[name="offer_ids"] .o_list_table tbody > tr.table-danger {
+    background-color: rgba(193, 18, 31, 0.05);
+}
+
+/* --------------------------------------------------------------------------
+   Kanban view
+   -------------------------------------------------------------------------- */
+
+.real_estate_management_property_kanban .o_kanban_record {
+    border: 1px solid var(--app-one-border);
+    border-radius: var(--app-one-radius);
+    box-shadow: var(--app-one-shadow);
+    transition: transform var(--app-one-transition), box-shadow var(--app-one-transition);
+}
+
+.real_estate_management_property_kanban .o_kanban_record:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(15, 45, 68, 0.12);
+    border-color: var(--app-one-accent);
+}
+
+.real_estate_management_property_kanban .o_kanban_record main .fw-bold {
+    color: var(--app-one-primary);
+}
+
+.real_estate_management_property_kanban .o_kanban_record .text-primary {
+    color: var(--app-one-primary) !important;
+}
+
+.real_estate_management_property_kanban .o_kanban_record .text-success {
+    color: var(--app-one-success) !important;
+}
+
+.real_estate_management_property_kanban .o_kanban_header .o_kanban_header_title {
+    background: linear-gradient(90deg, var(--app-one-primary) 0%, #2a5f7a 100%);
+    color: #fff;
+    border-radius: var(--app-one-radius);
+    padding: 0.35rem 0.75rem;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 768px) {
+    .header_custom .o_list_table thead > tr > th {
+        font-size: 0.75rem;
+        padding: 0.5rem 0.4rem !important;
+    }
+
+    .header_custom .o_list_renderer {
+        border-radius: 0;
+        border-left: none;
+        border-right: none;
+    }
+}

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo noupdate="1">
+
+    <record id="product_category_real_estate" model="product.category">
+        <field name="name">Real Estate</field>
+    </record>
+
+    <record id="product_property_service" model="product.product">
+        <field name="name">Property Sale</field>
+        <field name="type">service</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="False"/>
+        <field name="list_price">0.0</field>
+        <field name="categ_id" ref="product_category_real_estate"/>
+    </record>
+
+</odoo>

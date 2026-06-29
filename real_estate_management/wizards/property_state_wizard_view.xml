@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+
+        <!-- ============================================================
+             FORM VIEW — Wizard Dialog
+             target="new" in the action makes Odoo render this as a
+             modal popup instead of navigating away.
+        ============================================================ -->
+        <record id="view_property_state_wizard_form" model="ir.ui.view">
+            <field name="name">real_estate_management.property.state.wizard.form</field>
+            <field name="model">real_estate_management.property.state.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Change Property State">
+                    <sheet>
+                        <!-- Summary banner -->
+                        <div class="alert alert-info mb-3" role="alert">
+                            <i class="fa fa-info-circle me-2"/>
+                            This wizard will update the state of
+                            <strong>
+                                <field name="property_count" readonly="1" nolabel="1"/>
+                            </strong>
+                            selected property/properties.
+                        </div>
+
+                        <group>
+                            <field name="state_to_set"
+                                   widget="radio"
+                                   string="New State"/>
+                            <field name="note"
+                                   placeholder="Optional: describe why the state is being changed…"
+                                   string="Note (posted on chatter)"/>
+                        </group>
+                    </sheet>
+
+                    <!-- Footer: Odoo renders these as dialog action buttons -->
+                    <footer>
+                        <button name="action_apply"
+                                string="Apply"
+                                type="object"
+                                class="btn-primary"
+                                data-hotkey="q"/>
+                        <button string="Cancel"
+                                class="btn-secondary"
+                                special="cancel"
+                                data-hotkey="z"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <!-- ============================================================
+             ACTION — opens the wizard as a popup (target="new")
+             Bound to the Property list view via binding_model_id so it
+             appears in the Actions menu when records are selected.
+        ============================================================ -->
+        <record id="action_property_state_wizard" model="ir.actions.act_window">
+            <field name="name">Change State</field>
+            <field name="res_model">real_estate_management.property.state.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="view_property_state_wizard_form"/>
+            <field name="target">new</field>
+            <field name="binding_model_id" ref="model_real_estate_management_property"/>
+            <field name="binding_view_types">list</field>
+        </record>
+
+    </data>
+</odoo>

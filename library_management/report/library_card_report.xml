@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    report/library_card_report.xml
+    QWeb PDF report: Library Membership Card
+    Printed for each member. Shows member photo, ID, and membership details.
+-->
+<odoo>
+
+    <!-- ── Report Action ──────────────────────────────────────────────────── -->
+    <record id="action_report_library_card" model="ir.actions.report">
+        <field name="name">Library Card</field>
+        <field name="model">library.member</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">library_management.report_library_card_template</field>
+        <field name="report_file">library_management.report_library_card_template</field>
+        <field name="print_report_name">'Library Card - %s' % (object.name)</field>
+        <field name="binding_model_id" ref="model_library_member"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- ── QWeb Template ──────────────────────────────────────────────────── -->
+    <template id="report_library_card_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <!-- Library Card (credit-card style box) -->
+                        <div style="max-width: 600px; margin: 40px auto; border: 2px solid #2c3e7c; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.15);">
+
+                            <!-- Card Header -->
+                            <div style="background: linear-gradient(135deg, #2c3e7c, #4a90e2); padding: 24px; color: white; display: flex; align-items: center; gap: 20px;">
+                                <t t-if="doc.photo">
+                                    <img t-att-src="'data:image/png;base64,' + doc.photo.decode()"
+                                         style="width: 80px; height: 80px; border-radius: 50%; border: 3px solid white; object-fit: cover;"
+                                         alt="Member Photo"/>
+                                </t>
+                                <t t-else="">
+                                    <div style="width: 80px; height: 80px; border-radius: 50%; border: 3px solid white; background: rgba(255,255,255,0.3); display: flex; align-items: center; justify-content: center; font-size: 32px;">
+                                        👤
+                                    </div>
+                                </t>
+                                <div>
+                                    <h2 style="margin: 0; font-size: 22px;"><t t-esc="doc.name"/></h2>
+                                    <p style="margin: 4px 0 0; opacity: 0.85; font-size: 14px;">
+                                        <t t-esc="dict(doc.fields_get(['membership_type'])['membership_type']['selection']).get(doc.membership_type, doc.membership_type)"/> Member
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Card Body -->
+                            <div style="padding: 24px; background: #ffffff;">
+                                <table style="width: 100%; border-collapse: collapse;">
+                                    <tr>
+                                        <td style="padding: 10px; font-weight: bold; color: #555; width: 45%; border-bottom: 1px solid #f0f0f0;">
+                                            🪪 Member ID
+                                        </td>
+                                        <td style="padding: 10px; border-bottom: 1px solid #f0f0f0; font-family: monospace; font-size: 16px; color: #2c3e7c;">
+                                            <strong><t t-esc="doc.member_id"/></strong>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 10px; font-weight: bold; color: #555; border-bottom: 1px solid #f0f0f0;">
+                                            📧 Email
+                                        </td>
+                                        <td style="padding: 10px; border-bottom: 1px solid #f0f0f0;">
+                                            <t t-esc="doc.email"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 10px; font-weight: bold; color: #555; border-bottom: 1px solid #f0f0f0;">
+                                            📞 Phone
+                                        </td>
+                                        <td style="padding: 10px; border-bottom: 1px solid #f0f0f0;">
+                                            <t t-esc="doc.phone or 'N/A'"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 10px; font-weight: bold; color: #555; border-bottom: 1px solid #f0f0f0;">
+                                            📅 Member Since
+                                        </td>
+                                        <td style="padding: 10px; border-bottom: 1px solid #f0f0f0;">
+                                            <t t-esc="doc.membership_date"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 10px; font-weight: bold; color: #555;">
+                                            ⏰ Valid Until
+                                        </td>
+                                        <td style="padding: 10px; color: #e74c3c; font-weight: bold;">
+                                            <t t-esc="doc.expiry_date"/>
+                                        </td>
+                                    </tr>
+                                </table>
+
+                                <!-- Borrow Limit -->
+                                <div style="background: #f0f4ff; border-radius: 8px; padding: 12px; margin-top: 16px; text-align: center;">
+                                    Maximum Borrow Limit:
+                                    <strong style="font-size: 20px; color: #2c3e7c;">
+                                        <t t-esc="doc.max_borrow_limit"/>
+                                    </strong> books
+                                </div>
+                            </div>
+
+                            <!-- Card Footer -->
+                            <div style="background: #2c3e7c; padding: 10px 24px; color: rgba(255,255,255,0.8); font-size: 11px; text-align: center;">
+                                This card is the property of the Library. Please present it when borrowing books.
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+</odoo>

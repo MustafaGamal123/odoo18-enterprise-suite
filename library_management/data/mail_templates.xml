@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    data/mail_templates.xml
+    Email notification templates for the Library Management System.
+
+    Templates:
+      1. Borrow Confirmation   — sent to member when a book is borrowed
+      2. Return Confirmation   — sent when a book is returned
+      3. Overdue Notice        — sent to overdue borrowers (daily cron)
+      4. Reservation Available — sent when reserved book becomes available
+-->
+<odoo>
+    <data noupdate="1">
+
+        <!-- ── Template 1: Borrow Confirmation ────────────────────────────── -->
+        <record id="email_template_borrow_confirmation" model="mail.template">
+            <field name="name">Library: Borrow Confirmation</field>
+            <field name="model_id" ref="library_management.model_library_borrow"/>
+            <field name="subject">📚 Borrow Confirmed: {{ object.book_id.name }}</field>
+            <field name="email_to">{{ object.member_id.email }}</field>
+            <field name="body_html"><![CDATA[
+<div style="font-family: Arial, sans-serif; max-width: 600px; margin: auto; border: 1px solid #e0e0e0; border-radius: 8px; overflow: hidden;">
+    <div style="background: #2c3e7c; padding: 24px; text-align: center;">
+        <h1 style="color: white; margin: 0; font-size: 22px;">📚 Borrow Confirmation</h1>
+    </div>
+    <div style="padding: 24px; background: #ffffff;">
+        <p>Dear <strong>{{ object.member_id.name }}</strong>,</p>
+        <p>You have successfully borrowed the following book:</p>
+        <table style="width: 100%; border-collapse: collapse; margin: 16px 0;">
+            <tr style="background: #f5f7fa;">
+                <td style="padding: 10px; font-weight: bold; width: 40%;">Book Title</td>
+                <td style="padding: 10px;">{{ object.book_id.name }}</td>
+            </tr>
+            <tr>
+                <td style="padding: 10px; font-weight: bold;">Borrow Reference</td>
+                <td style="padding: 10px;">{{ object.name }}</td>
+            </tr>
+            <tr style="background: #f5f7fa;">
+                <td style="padding: 10px; font-weight: bold;">Borrow Date</td>
+                <td style="padding: 10px;">{{ object.borrow_date }}</td>
+            </tr>
+            <tr>
+                <td style="padding: 10px; font-weight: bold; color: #e74c3c;">Due Date</td>
+                <td style="padding: 10px; color: #e74c3c;"><strong>{{ object.due_date }}</strong></td>
+            </tr>
+        </table>
+        <p style="background: #fff3cd; padding: 12px; border-radius: 6px; border-left: 4px solid #ffc107;">
+            ⚠️ Please return the book by the due date to avoid late fines (EGP 5/day).
+        </p>
+    </div>
+    <div style="padding: 16px; background: #f5f7fa; text-align: center; color: #888; font-size: 12px;">
+        Library Management System
+    </div>
+</div>
+            ]]></field>
+            <field name="auto_delete">True</field>
+        </record>
+
+        <!-- ── Template 2: Return Confirmation ────────────────────────────── -->
+        <record id="email_template_return_confirmation" model="mail.template">
+            <field name="name">Library: Return Confirmation</field>
+            <field name="model_id" ref="library_management.model_library_borrow"/>
+            <field name="subject">✅ Book Returned: {{ object.book_id.name }}</field>
+            <field name="email_to">{{ object.member_id.email }}</field>
+            <field name="body_html"><![CDATA[
+<div style="font-family: Arial, sans-serif; max-width: 600px; margin: auto; border: 1px solid #e0e0e0; border-radius: 8px; overflow: hidden;">
+    <div style="background: #27ae60; padding: 24px; text-align: center;">
+        <h1 style="color: white; margin: 0; font-size: 22px;">✅ Return Confirmed</h1>
+    </div>
+    <div style="padding: 24px; background: #ffffff;">
+        <p>Dear <strong>{{ object.member_id.name }}</strong>,</p>
+        <p>Thank you for returning <strong>{{ object.book_id.name }}</strong>.</p>
+        {% if object.fine_id %}
+        <p style="background: #fdecea; padding: 12px; border-radius: 6px; border-left: 4px solid #e74c3c;">
+            ⚠️ A fine of <strong>EGP {{ "%.2f"|format(object.fine_id.amount) }}</strong> has been applied for {{ object.days_overdue }} overdue day(s).
+        </p>
+        {% endif %}
+    </div>
+</div>
+            ]]></field>
+            <field name="auto_delete">True</field>
+        </record>
+
+        <!-- ── Template 3: Overdue Notice ─────────────────────────────────── -->
+        <record id="email_template_overdue_notice" model="mail.template">
+            <field name="name">Library: Overdue Notice</field>
+            <field name="model_id" ref="library_management.model_library_borrow"/>
+            <field name="subject">🚨 OVERDUE: Please Return "{{ object.book_id.name }}"</field>
+            <field name="email_to">{{ object.member_id.email }}</field>
+            <field name="body_html"><![CDATA[
+<div style="font-family: Arial, sans-serif; max-width: 600px; margin: auto; border: 1px solid #e74c3c; border-radius: 8px; overflow: hidden;">
+    <div style="background: #e74c3c; padding: 24px; text-align: center;">
+        <h1 style="color: white; margin: 0; font-size: 22px;">🚨 Book Overdue Notice</h1>
+    </div>
+    <div style="padding: 24px; background: #ffffff;">
+        <p>Dear <strong>{{ object.member_id.name }}</strong>,</p>
+        <p>The book <strong>{{ object.book_id.name }}</strong> is now <strong>{{ object.days_overdue }} day(s) overdue</strong>.</p>
+        <p>Accrued fine: <strong>EGP {{ "%.2f"|format(object.fine_amount) }}</strong> (EGP 5/day)</p>
+        <p>Please return the book immediately to the library to stop additional charges.</p>
+    </div>
+</div>
+            ]]></field>
+            <field name="auto_delete">True</field>
+        </record>
+
+        <!-- ── Template 4: Reservation Available ──────────────────────────── -->
+        <record id="email_template_reservation_available" model="mail.template">
+            <field name="name">Library: Reservation Available</field>
+            <field name="model_id" ref="library_management.model_library_reservation"/>
+            <field name="subject">📗 Your Reserved Book is Now Available: {{ object.book_id.name }}</field>
+            <field name="email_to">{{ object.member_id.email }}</field>
+            <field name="body_html"><![CDATA[
+<div style="font-family: Arial, sans-serif; max-width: 600px; margin: auto; border: 1px solid #3498db; border-radius: 8px; overflow: hidden;">
+    <div style="background: #3498db; padding: 24px; text-align: center;">
+        <h1 style="color: white; margin: 0; font-size: 22px;">📗 Book Available!</h1>
+    </div>
+    <div style="padding: 24px; background: #ffffff;">
+        <p>Dear <strong>{{ object.member_id.name }}</strong>,</p>
+        <p>Great news! The book you reserved, <strong>{{ object.book_id.name }}</strong>, is now available.</p>
+        <p>Your reservation expires on <strong>{{ object.expiry_date }}</strong>. Please visit the library before then to pick it up.</p>
+        <p>Reservation Reference: <strong>{{ object.name }}</strong></p>
+    </div>
+</div>
+            ]]></field>
+            <field name="auto_delete">True</field>
+        </record>
+
+    </data>
+</odoo>

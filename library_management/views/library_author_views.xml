@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    views/library_author_views.xml
+    Author views: List, Form, Kanban, Search
+-->
+<odoo>
+
+    <!-- ══ List View ════════════════════════════════════════════════════════ -->
+    <record id="view_library_author_list" model="ir.ui.view">
+        <field name="name">library.author.list</field>
+        <field name="model">library.author</field>
+        <field name="arch" type="xml">
+            <list string="Authors">
+                <field name="photo" widget="image" options="{'size': [40, 40]}"/>
+                <field name="name"/>
+                <field name="nationality" optional="show"/>
+                <field name="birth_date" optional="show"/>
+                <field name="website" widget="url" optional="show"/>
+                <field name="book_count" string="Books"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ══ Form View ════════════════════════════════════════════════════════ -->
+    <record id="view_library_author_form" model="ir.ui.view">
+        <field name="name">library.author.form</field>
+        <field name="model">library.author</field>
+        <field name="arch" type="xml">
+            <form string="Author">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button type="object" name="action_view_author_books"
+                                class="oe_stat_button" icon="fa-book">
+                            <field name="book_count" widget="statinfo" string="Books"/>
+                        </button>
+                    </div>
+
+                    <field name="photo" widget="image"
+                           options="{'size': [120, 120]}"
+                           class="oe_avatar"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="Author Name..."/></h1>
+                    </div>
+
+                    <group>
+                        <group string="Personal Details">
+                            <field name="birth_date"/>
+                            <field name="death_date"/>
+                            <field name="nationality"/>
+                        </group>
+                        <group string="Contact">
+                            <field name="email" widget="email"/>
+                            <field name="website" widget="url"/>
+                            <field name="active" widget="boolean_toggle"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Biography" name="bio">
+                            <field name="bio" placeholder="Write the author's biography here..."/>
+                        </page>
+                        <page string="Books" name="books">
+                            <field name="book_ids" readonly="1">
+                                <list>
+                                    <field name="name" string="Title"/>
+                                    <field name="isbn"/>
+                                    <field name="year_published"/>
+                                    <field name="state" widget="badge"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ══ Kanban View ══════════════════════════════════════════════════════ -->
+    <record id="view_library_author_kanban" model="ir.ui.view">
+        <field name="name">library.author.kanban</field>
+        <field name="model">library.author</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <field name="name"/>
+                <field name="photo"/>
+                <field name="nationality"/>
+                <field name="book_count"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="text-center p-2">
+                            <field name="photo" widget="image"
+                                   options="{'size': [80, 80]}"/>
+                            <strong class="d-block mt-2">
+                                <field name="name"/>
+                            </strong>
+                            <span class="text-muted small">
+                                <field name="nationality"/>
+                            </span>
+                            <div class="badge text-bg-primary mt-1">
+                                <field name="book_count"/> books
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- ══ Search View ══════════════════════════════════════════════════════ -->
+    <record id="view_library_author_search" model="ir.ui.view">
+        <field name="name">library.author.search</field>
+        <field name="model">library.author</field>
+        <field name="arch" type="xml">
+            <search string="Search Authors">
+                <field name="name" string="Author Name"/>
+                <field name="nationality" string="Nationality"/>
+                <filter string="Active" name="filter_active"
+                        domain="[('active', '=', True)]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Nationality" name="group_nationality"
+                            context="{'group_by': 'nationality'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- ══ Window Action ════════════════════════════════════════════════════ -->
+    <record id="action_library_author" model="ir.actions.act_window">
+        <field name="name">Authors</field>
+        <field name="res_model">library.author</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="search_view_id" ref="view_library_author_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Add your first author to the system!
+            </p>
+        </field>
+    </record>
+
+</odoo>

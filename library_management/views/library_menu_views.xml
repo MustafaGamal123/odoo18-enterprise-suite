@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    views/library_menu_views.xml
+    Full menu structure for the Library Management System.
+
+    Menu Hierarchy:
+    Library (root)
+    ├── Dashboard
+    ├── Catalogue
+    │   ├── Books
+    │   ├── Authors
+    │   ├── Categories
+    │   └── Publishers
+    ├── Circulation
+    │   ├── Borrow Records
+    │   ├── Overdue Books
+    │   └── Reservations
+    ├── Members
+    ├── Finance
+    │   └── Fines
+    └── Reports
+        ├── Borrow Statistics
+        └── Fine Report
+-->
+<odoo>
+
+    <!-- ══ Root Menu ════════════════════════════════════════════════════════ -->
+    <menuitem id="menu_library_root"
+              name="Library"
+              sequence="3"
+              web_icon="library_management,static/description/icon.png"
+              groups="library_management.group_library_user"/>
+
+    <!-- ══ Catalogue ════════════════════════════════════════════════════════ -->
+    <menuitem id="menu_library_catalogue"
+              name="Catalogue"
+              parent="menu_library_root"
+              sequence="10"
+              groups="library_management.group_library_user"/>
+
+    <menuitem id="menu_library_book"
+              name="Books"
+              parent="menu_library_catalogue"
+              action="action_library_book"
+              sequence="10"
+              groups="library_management.group_library_user"/>
+
+    <menuitem id="menu_library_author"
+              name="Authors"
+              parent="menu_library_catalogue"
+              action="action_library_author"
+              sequence="20"
+              groups="library_management.group_library_user"/>
+
+    <menuitem id="menu_library_category"
+              name="Categories"
+              parent="menu_library_catalogue"
+              action="action_library_category"
+              sequence="30"
+              groups="library_management.group_library_user"/>
+
+    <menuitem id="menu_library_publisher"
+              name="Publishers"
+              parent="menu_library_catalogue"
+              action="action_library_publisher"
+              sequence="40"
+              groups="library_management.group_library_librarian"/>
+
+    <!-- ══ Circulation ══════════════════════════════════════════════════════ -->
+    <menuitem id="menu_library_circulation"
+              name="Circulation"
+              parent="menu_library_root"
+              sequence="20"
+              groups="library_management.group_library_librarian"/>
+
+    <menuitem id="menu_library_borrow"
+              name="Borrow Records"
+              parent="menu_library_circulation"
+              action="action_library_borrow"
+              sequence="10"
+              groups="library_management.group_library_librarian"/>
+
+    <menuitem id="menu_library_overdue"
+              name="Overdue Books"
+              parent="menu_library_circulation"
+              action="action_library_borrow_overdue"
+              sequence="20"
+              groups="library_management.group_library_librarian"/>
+
+    <menuitem id="menu_library_reservation"
+              name="Reservations"
+              parent="menu_library_circulation"
+              action="action_library_reservation"
+              sequence="30"
+              groups="library_management.group_library_librarian"/>
+
+    <!-- ══ Members ══════════════════════════════════════════════════════════ -->
+    <menuitem id="menu_library_members"
+              name="Members"
+              parent="menu_library_root"
+              action="action_library_member"
+              sequence="30"
+              groups="library_management.group_library_librarian"/>
+
+    <!-- ══ Finance ══════════════════════════════════════════════════════════ -->
+    <menuitem id="menu_library_finance"
+              name="Finance"
+              parent="menu_library_root"
+              sequence="40"
+              groups="library_management.group_library_librarian"/>
+
+    <menuitem id="menu_library_fine"
+              name="Fines"
+              parent="menu_library_finance"
+              action="action_library_fine"
+              sequence="10"
+              groups="library_management.group_library_librarian"/>
+
+    <!-- ══ Reports ══════════════════════════════════════════════════════════ -->
+    <menuitem id="menu_library_reports"
+              name="Reports"
+              parent="menu_library_root"
+              sequence="50"
+              groups="library_management.group_library_manager"/>
+
+    <menuitem id="menu_library_report_borrow_stats"
+              name="Borrow Statistics"
+              parent="menu_library_reports"
+              action="action_library_borrow_pivot"
+              sequence="10"
+              groups="library_management.group_library_manager"/>
+
+</odoo>

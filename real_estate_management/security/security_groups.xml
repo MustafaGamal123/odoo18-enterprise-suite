@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+
+        <!-- ============================================================
+             MODULE CATEGORY
+             Used to group the two user roles under "Real Estate" in the
+             Settings → Users & Companies → Groups page.
+        ============================================================ -->
+        <record id="module_category_real_estate" model="ir.module.category">
+            <field name="name">Real Estate</field>
+            <field name="description">Manage properties, buildings, offers and sales.</field>
+            <field name="sequence">50</field>
+        </record>
+
+        <!-- ============================================================
+             GROUP: Real Estate / User
+             Standard agent — can create and manage their own listings.
+             Record rules will restrict visibility to their own records.
+        ============================================================ -->
+        <record id="group_property_user" model="res.groups">
+            <field name="name">User</field>
+            <field name="category_id" ref="module_category_real_estate"/>
+            <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+            <field name="comment">Can create and manage their own property listings and buildings.</field>
+        </record>
+
+        <!-- ============================================================
+             GROUP: Real Estate / Manager
+             Team lead / admin — sees ALL records, can bypass record rules.
+             Automatically granted User rights via implied_ids.
+        ============================================================ -->
+        <record id="group_property_manager" model="res.groups">
+            <field name="name">Manager</field>
+            <field name="category_id" ref="module_category_real_estate"/>
+            <field name="implied_ids" eval="[(4, ref('group_property_user'))]"/>
+            <field name="comment">Full access to all property and building records.</field>
+        </record>
+
+    </data>
+</odoo>

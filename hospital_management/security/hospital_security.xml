@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- ============================================================
+             SECURITY CATEGORIES
+        ============================================================ -->
+        <record id="module_hospital_management" model="ir.module.category">
+            <field name="name">Hospital Management</field>
+            <field name="description">Hospital Management System</field>
+            <field name="sequence">50</field>
+        </record>
+
+        <!-- ============================================================
+             SECURITY GROUPS
+        ============================================================ -->
+
+        <!-- Group: User (receptionist / nurse access) -->
+        <record id="group_hospital_user" model="res.groups">
+            <field name="name">Hospital User</field>
+            <field name="category_id" ref="module_hospital_management"/>
+            <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+            <field name="comment">Can view and create appointments, patients.</field>
+        </record>
+
+        <!-- Group: Doctor -->
+        <record id="group_hospital_doctor" model="res.groups">
+            <field name="name">Doctor</field>
+            <field name="category_id" ref="module_hospital_management"/>
+            <field name="implied_ids" eval="[(4, ref('group_hospital_user'))]"/>
+            <field name="comment">Doctors can manage appointments, write prescriptions.</field>
+        </record>
+
+        <!-- Group: Manager (admin) -->
+        <record id="group_hospital_manager" model="res.groups">
+            <field name="name">Hospital Manager</field>
+            <field name="category_id" ref="module_hospital_management"/>
+            <field name="implied_ids" eval="[(4, ref('group_hospital_doctor'))]"/>
+            <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+            <field name="comment">Full access to all hospital management records.</field>
+        </record>
+
+    </data>
+</odoo>

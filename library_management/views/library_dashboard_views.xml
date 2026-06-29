@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    views/library_dashboard_views.xml
+    Library Dashboard — a Kanban-style overview view using act_window
+    showing key statistics and quick access to important records.
+-->
+<odoo>
+
+    <!-- ── Dashboard action: Active Borrows ──────────────────────────────── -->
+    <record id="action_library_dashboard_borrows" model="ir.actions.act_window">
+        <field name="name">Active Borrows</field>
+        <field name="res_model">library.borrow</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('state', 'in', ('borrowed', 'overdue'))]</field>
+        <field name="context">{'search_default_filter_borrowed': 1}</field>
+    </record>
+
+    <!-- ── Dashboard action: Overdue Books ───────────────────────────────── -->
+    <record id="action_library_dashboard_overdue" model="ir.actions.act_window">
+        <field name="name">Overdue Books</field>
+        <field name="res_model">library.borrow</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('state', '=', 'overdue')]</field>
+    </record>
+
+    <!-- ── Dashboard action: Pending Fines ───────────────────────────────── -->
+    <record id="action_library_dashboard_fines" model="ir.actions.act_window">
+        <field name="name">Pending Fines</field>
+        <field name="res_model">library.fine</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('state', 'in', ('pending', 'partial'))]</field>
+    </record>
+
+    <!-- ── Dashboard action: Pending Reservations ────────────────────────── -->
+    <record id="action_library_dashboard_reservations" model="ir.actions.act_window">
+        <field name="name">Pending Reservations</field>
+        <field name="res_model">library.reservation</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('state', 'in', ('pending', 'confirmed'))]</field>
+    </record>
+
+    <!-- ── Borrow Statistics Pivot ────────────────────────────────────────── -->
+    <record id="action_library_borrow_pivot" model="ir.actions.act_window">
+        <field name="name">Borrow Statistics</field>
+        <field name="res_model">library.borrow</field>
+        <field name="view_mode">pivot,graph</field>
+    </record>
+
+</odoo>

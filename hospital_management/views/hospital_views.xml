@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         HOSPITAL VIEWS
+    ═══════════════════════════════════════════════════════════════ -->
+
+    <!-- Hospital Form View -->
+    <record id="view_hospital_form" model="ir.ui.view">
+        <field name="name">hospital.hospital.form</field>
+        <field name="model">hospital.hospital</field>
+        <field name="arch" type="xml">
+            <form string="Hospital">
+                <header>
+                    <field name="active" widget="boolean_toggle"/>
+                </header>
+                <sheet>
+                    <!-- Smart Buttons -->
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_departments" type="object"
+                                class="oe_stat_button" icon="fa-building">
+                            <field name="department_count" widget="statinfo" string="Departments"/>
+                        </button>
+                        <button name="action_view_doctors" type="object"
+                                class="oe_stat_button" icon="fa-user-md">
+                            <field name="doctor_count" widget="statinfo" string="Doctors"/>
+                        </button>
+                        <button name="action_view_patients" type="object"
+                                class="oe_stat_button" icon="fa-wheelchair">
+                            <field name="patient_count" widget="statinfo" string="Patients"/>
+                        </button>
+                        <button name="action_view_rooms" type="object"
+                                class="oe_stat_button" icon="fa-bed">
+                            <field name="room_count" widget="statinfo" string="Rooms"/>
+                        </button>
+                    </div>
+                    <!-- Logo -->
+                    <field name="logo" widget="image" class="oe_avatar"/>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Hospital Name" required="True"/>
+                        </h1>
+                        <h3>
+                            <field name="code" placeholder="Code" required="True"/>
+                        </h3>
+                    </div>
+                    <group>
+                        <group string="Contact Information">
+                            <field name="phone" widget="phone"/>
+                            <field name="email" widget="email"/>
+                            <field name="website" widget="url"/>
+                        </group>
+                        <group string="Address">
+                            <field name="street"/>
+                            <field name="street2"/>
+                            <field name="city"/>
+                            <field name="state_id"/>
+                            <field name="country_id"/>
+                            <field name="zip"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Hospital Tree View -->
+    <record id="view_hospital_tree" model="ir.ui.view">
+        <field name="name">hospital.hospital.tree</field>
+        <field name="model">hospital.hospital</field>
+        <field name="arch" type="xml">
+            <list string="Hospitals" decoration-muted="not active">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="city"/>
+                <field name="phone"/>
+                <field name="email"/>
+                <field name="department_count"/>
+                <field name="doctor_count"/>
+                <field name="patient_count"/>
+                <field name="active" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Hospital Search View -->
+    <record id="view_hospital_search" model="ir.ui.view">
+        <field name="name">hospital.hospital.search</field>
+        <field name="model">hospital.hospital</field>
+        <field name="arch" type="xml">
+            <search string="Search Hospitals">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="city"/>
+                <separator/>
+                <filter string="Active" name="active" domain="[('active','=',True)]"/>
+                <filter string="Inactive" name="inactive" domain="[('active','=',False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- Hospital Action -->
+    <record id="action_hospital" model="ir.actions.act_window">
+        <field name="name">Hospitals</field>
+        <field name="res_model">hospital.hospital</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_active': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first Hospital
+            </p>
+            <p>
+                Manage your hospitals, departments, doctors, and patients.
+            </p>
+        </field>
+    </record>
+
+</odoo>

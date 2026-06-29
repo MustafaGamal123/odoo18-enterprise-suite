@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Email template: Appointment Confirmed -->
+        <record id="email_template_appointment_confirmed" model="mail.template">
+            <field name="name">Appointment Confirmed</field>
+            <field name="model_id" ref="hospital_management.model_hospital_appointment"/>
+            <field name="subject">Your Appointment {{ object.name }} is Confirmed</field>
+            <field name="email_to">{{ object.patient_id.email }}</field>
+            <field name="body_html"><![CDATA[
+<div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
+    <div style="background: linear-gradient(135deg, #1a73e8, #0d47a1); padding: 30px; border-radius: 8px 8px 0 0; text-align: center;">
+        <h1 style="color: white; margin: 0; font-size: 24px;">🏥 Appointment Confirmed</h1>
+        <p style="color: #e3f2fd; margin: 10px 0 0 0;">{{ object.hospital_id.name }}</p>
+    </div>
+    <div style="background: #f8f9fa; padding: 30px; border-radius: 0 0 8px 8px; border: 1px solid #e0e0e0;">
+        <p style="font-size: 16px; color: #333;">Dear <strong>{{ object.patient_id.name }}</strong>,</p>
+        <p style="color: #555;">Your appointment has been confirmed. Please find the details below:</p>
+        <table style="width: 100%; border-collapse: collapse; margin: 20px 0;">
+            <tr style="background: #e8f0fe;">
+                <td style="padding: 10px; font-weight: bold; color: #1a73e8; width: 40%;">Appointment ID</td>
+                <td style="padding: 10px; color: #333;">{{ object.name }}</td>
+            </tr>
+            <tr>
+                <td style="padding: 10px; font-weight: bold; color: #555;">Doctor</td>
+                <td style="padding: 10px; color: #333;">Dr. {{ object.doctor_id.name }}</td>
+            </tr>
+            <tr style="background: #f5f5f5;">
+                <td style="padding: 10px; font-weight: bold; color: #555;">Specialization</td>
+                <td style="padding: 10px; color: #333;">{{ object.doctor_id.specialization }}</td>
+            </tr>
+            <tr>
+                <td style="padding: 10px; font-weight: bold; color: #555;">Department</td>
+                <td style="padding: 10px; color: #333;">{{ object.department_id.name }}</td>
+            </tr>
+            <tr style="background: #f5f5f5;">
+                <td style="padding: 10px; font-weight: bold; color: #555;">Date &amp; Time</td>
+                <td style="padding: 10px; color: #333;">{{ object.appointment_date }}</td>
+            </tr>
+        </table>
+        <p style="color: #555;">Please arrive 15 minutes before your scheduled appointment time.</p>
+        <p style="color: #777; font-size: 14px; margin-top: 30px;">If you need to reschedule or cancel, please contact us as soon as possible.</p>
+        <p style="color: #777; font-size: 14px;">Phone: {{ object.hospital_id.phone or 'N/A' }}</p>
+    </div>
+</div>
+            ]]></field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+
+        <!-- Email template: Appointment Cancelled -->
+        <record id="email_template_appointment_cancelled" model="mail.template">
+            <field name="name">Appointment Cancelled</field>
+            <field name="model_id" ref="hospital_management.model_hospital_appointment"/>
+            <field name="subject">Your Appointment {{ object.name }} has been Cancelled</field>
+            <field name="email_to">{{ object.patient_id.email }}</field>
+            <field name="body_html"><![CDATA[
+<div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
+    <div style="background: linear-gradient(135deg, #e53935, #b71c1c); padding: 30px; border-radius: 8px 8px 0 0; text-align: center;">
+        <h1 style="color: white; margin: 0; font-size: 24px;">🏥 Appointment Cancelled</h1>
+        <p style="color: #ffcdd2; margin: 10px 0 0 0;">{{ object.hospital_id.name }}</p>
+    </div>
+    <div style="background: #f8f9fa; padding: 30px; border-radius: 0 0 8px 8px; border: 1px solid #e0e0e0;">
+        <p style="font-size: 16px; color: #333;">Dear <strong>{{ object.patient_id.name }}</strong>,</p>
+        <p style="color: #555;">We regret to inform you that your appointment <strong>{{ object.name }}</strong> has been cancelled.</p>
+        <p style="color: #555;">Please contact us to reschedule at your convenience.</p>
+        <p style="color: #777; font-size: 14px;">Phone: {{ object.hospital_id.phone or 'N/A' }}</p>
+        <p style="color: #777; font-size: 14px;">Email: {{ object.hospital_id.email or 'N/A' }}</p>
+    </div>
+</div>
+            ]]></field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+
+    </data>
+</odoo>

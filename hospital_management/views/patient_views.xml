@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Patient Form View -->
+    <record id="view_patient_form" model="ir.ui.view">
+        <field name="name">hospital.patient.form</field>
+        <field name="model">hospital.patient</field>
+        <field name="arch" type="xml">
+            <form string="Patient">
+                <header>
+                    <field name="active" widget="boolean_toggle"/>
+                </header>
+                <sheet>
+                    <!-- Smart Buttons -->
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_appointments" type="object"
+                                class="oe_stat_button" icon="fa-calendar-check-o">
+                            <field name="appointment_count" widget="statinfo" string="Appointments"/>
+                        </button>
+                        <button name="action_view_prescriptions" type="object"
+                                class="oe_stat_button" icon="fa-file-medical">
+                            <field name="prescription_count" widget="statinfo" string="Prescriptions"/>
+                        </button>
+                        <button name="action_view_admissions" type="object"
+                                class="oe_stat_button" icon="fa-bed">
+                            <field name="admission_count" widget="statinfo" string="Admissions"/>
+                        </button>
+                    </div>
+                    <!-- Avatar -->
+                    <field name="image" widget="image" class="oe_avatar"/>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Patient Full Name" required="True"/>
+                        </h1>
+                        <div class="o_row">
+                            <field name="ref" readonly="True"/>
+                        </div>
+                    </div>
+
+                    <!-- Tabs -->
+                    <notebook>
+                        <page string="Personal Information" name="personal_info">
+                            <group>
+                                <group string="Demographics">
+                                    <field name="date_of_birth"/>
+                                    <field name="age" readonly="True"/>
+                                    <field name="gender" required="True"/>
+                                    <field name="marital_status"/>
+                                    <field name="blood_group"/>
+                                    <field name="nationality_id"/>
+                                    <field name="national_id"/>
+                                </group>
+                                <group string="Hospital">
+                                    <field name="hospital_id" required="True"/>
+                                    <field name="registration_date"/>
+                                </group>
+                            </group>
+                            <group string="Contact">
+                                <group>
+                                    <field name="phone" widget="phone"/>
+                                    <field name="mobile" widget="phone"/>
+                                    <field name="email" widget="email"/>
+                                </group>
+                                <group>
+                                    <field name="street"/>
+                                    <field name="street2"/>
+                                    <field name="city"/>
+                                    <field name="state_id"/>
+                                    <field name="country_id"/>
+                                    <field name="zip"/>
+                                </group>
+                            </group>
+                        </page>
+
+                        <page string="Medical Information" name="medical_info">
+                            <group>
+                                <group string="Vitals &amp; BMI">
+                                    <field name="height"/>
+                                    <field name="weight"/>
+                                    <field name="bmi" readonly="True"/>
+                                    <field name="bmi_category" readonly="True"/>
+                                </group>
+                                <group string="Medical History">
+                                    <field name="medical_history" nolabel="True" colspan="2"/>
+                                </group>
+                            </group>
+                            <group>
+                                <group string="Conditions">
+                                    <field name="disease_ids" widget="many2many_tags"
+                                           options="{'color_field': 'is_chronic'}"/>
+                                    <field name="known_allergies"/>
+                                    <field name="current_medications"/>
+                                </group>
+                            </group>
+                        </page>
+
+                        <page string="Emergency Contact" name="emergency">
+                            <group>
+                                <group string="Emergency Contact">
+                                    <field name="emergency_contact_name"/>
+                                    <field name="emergency_contact_phone" widget="phone"/>
+                                    <field name="emergency_contact_relation"/>
+                                </group>
+                            </group>
+                        </page>
+
+                        <page string="Notes" name="notes">
+                            <field name="notes" nolabel="True" colspan="2"
+                                   placeholder="Internal notes about this patient..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Patient Tree View -->
+    <record id="view_patient_tree" model="ir.ui.view">
+        <field name="name">hospital.patient.tree</field>
+        <field name="model">hospital.patient</field>
+        <field name="arch" type="xml">
+            <list string="Patients" decoration-muted="not active">
+                <field name="image" widget="image" optional="show" options="{'size': [32, 32]}"/>
+                <field name="ref"/>
+                <field name="name"/>
+                <field name="age"/>
+                <field name="gender"/>
+                <field name="blood_group"/>
+                <field name="phone" widget="phone"/>
+                <field name="hospital_id"/>
+                <field name="registration_date"/>
+                <field name="appointment_count" optional="show"/>
+                <field name="active" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Patient Kanban View -->
+    <record id="view_patient_kanban" model="ir.ui.view">
+        <field name="name">hospital.patient.kanban</field>
+        <field name="model">hospital.patient</field>
+        <field name="arch" type="xml">
+            <kanban class="o_kanban_mobile" default_group_by="hospital_id">
+                <field name="name"/>
+                <field name="ref"/>
+                <field name="age"/>
+                <field name="gender"/>
+                <field name="blood_group"/>
+                <field name="phone"/>
+                <field name="image"/>
+                <field name="hospital_id"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="oe_kanban_global_click">
+                            <div class="o_kanban_image">
+                                <img t-att-src="kanban_image('hospital.patient', 'image', record.id.raw_value)"
+                                     alt="Patient" class="o_image_64_cover"/>
+                            </div>
+                            <div class="oe_kanban_details">
+                                <strong class="o_kanban_record_title">
+                                    <field name="name"/>
+                                </strong>
+                                <div class="o_kanban_record_subtitle text-muted">
+                                    <span><field name="ref"/></span>
+                                </div>
+                                <div>
+                                    <span class="badge badge-pill badge-info">
+                                        Age: <field name="age"/> | <field name="gender"/>
+                                    </span>
+                                </div>
+                                <div>
+                                    <span class="text-danger" t-if="record.blood_group.value">
+                                        🩸 <field name="blood_group"/>
+                                    </span>
+                                </div>
+                                <div><field name="phone" widget="phone"/></div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Patient Search View -->
+    <record id="view_patient_search" model="ir.ui.view">
+        <field name="name">hospital.patient.search</field>
+        <field name="model">hospital.patient</field>
+        <field name="arch" type="xml">
+            <search string="Search Patients">
+                <field name="name"/>
+                <field name="ref"/>
+                <field name="phone"/>
+                <field name="email"/>
+                <field name="hospital_id"/>
+                <separator/>
+                <filter string="Male" name="male" domain="[('gender','=','male')]"/>
+                <filter string="Female" name="female" domain="[('gender','=','female')]"/>
+                <separator/>
+                <filter string="Active" name="active" domain="[('active','=',True)]"/>
+                <filter string="Archived" name="archived" domain="[('active','=',False)]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Hospital" name="grp_hospital" context="{'group_by': 'hospital_id'}"/>
+                    <filter string="Gender" name="grp_gender" context="{'group_by': 'gender'}"/>
+                    <filter string="Blood Group" name="grp_blood" context="{'group_by': 'blood_group'}"/>
+                    <filter string="Registration Date" name="grp_date" context="{'group_by': 'registration_date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Patient Action -->
+    <record id="action_patient" model="ir.actions.act_window">
+        <field name="name">Patients</field>
+        <field name="res_model">hospital.patient</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="context">{'search_default_active': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Register your first Patient
+            </p>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,439 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    data/demo_data.xml
+    Demo/sample data for the Library Management System.
+    Loaded only in demo mode (listed under 'demo' in __manifest__.py).
+
+    Includes:
+      - 5 Categories (with hierarchy)
+      - 3 Publishers
+      - 8 Authors
+      - 12 Books
+      - 5 Members
+      - 6 Borrow records (mix of states)
+      - 3 Reservations
+      - 2 Fines
+-->
+<odoo>
+    <data>
+
+        <!-- ══ Categories ════════════════════════════════════════════════════ -->
+        <record id="demo_cat_fiction" model="library.category">
+            <field name="name">Fiction</field>
+            <field name="description">Novels, stories, and creative literature</field>
+            <field name="color">1</field>
+        </record>
+
+        <record id="demo_cat_science" model="library.category">
+            <field name="name">Science</field>
+            <field name="description">Natural sciences, physics, biology, chemistry</field>
+            <field name="color">2</field>
+        </record>
+
+        <record id="demo_cat_technology" model="library.category">
+            <field name="name">Technology</field>
+            <field name="description">Computer science, software, engineering</field>
+            <field name="color">4</field>
+        </record>
+
+        <record id="demo_cat_history" model="library.category">
+            <field name="name">History</field>
+            <field name="description">World history, biographies, archaeology</field>
+            <field name="color">5</field>
+        </record>
+
+        <record id="demo_cat_selfhelp" model="library.category">
+            <field name="name">Self-Help</field>
+            <field name="description">Personal development, productivity, motivation</field>
+            <field name="color">6</field>
+        </record>
+
+        <!-- Sub-category: Science Fiction (child of Fiction) -->
+        <record id="demo_cat_scifi" model="library.category">
+            <field name="name">Science Fiction</field>
+            <field name="parent_id" ref="demo_cat_fiction"/>
+            <field name="description">Speculative fiction based on scientific concepts</field>
+            <field name="color">3</field>
+        </record>
+
+        <!-- ══ Publishers ════════════════════════════════════════════════════ -->
+        <record id="demo_pub_penguin" model="library.publisher">
+            <field name="name">Penguin Random House</field>
+            <field name="email">info@penguinrandomhouse.com</field>
+            <field name="website">https://www.penguinrandomhouse.com</field>
+        </record>
+
+        <record id="demo_pub_oxford" model="library.publisher">
+            <field name="name">Oxford University Press</field>
+            <field name="email">enquiry@oup.com</field>
+            <field name="website">https://global.oup.com</field>
+        </record>
+
+        <record id="demo_pub_oreilly" model="library.publisher">
+            <field name="name">O'Reilly Media</field>
+            <field name="email">info@oreilly.com</field>
+            <field name="website">https://www.oreilly.com</field>
+        </record>
+
+        <!-- ══ Authors ════════════════════════════════════════════════════════ -->
+        <record id="demo_author_orwell" model="library.author">
+            <field name="name">George Orwell</field>
+            <field name="nationality">British</field>
+            <field name="birth_date">1903-06-25</field>
+            <field name="death_date">1950-01-21</field>
+            <field name="bio">Eric Arthur Blair, known by pen name George Orwell, was an English novelist and essayist famous for Nineteen Eighty-Four and Animal Farm.</field>
+        </record>
+
+        <record id="demo_author_tolkien" model="library.author">
+            <field name="name">J.R.R. Tolkien</field>
+            <field name="nationality">British</field>
+            <field name="birth_date">1892-01-03</field>
+            <field name="death_date">1973-09-02</field>
+            <field name="bio">John Ronald Reuel Tolkien was an English author, poet, and academic, creator of Middle-earth and The Lord of the Rings.</field>
+        </record>
+
+        <record id="demo_author_hawking" model="library.author">
+            <field name="name">Stephen Hawking</field>
+            <field name="nationality">British</field>
+            <field name="birth_date">1942-01-08</field>
+            <field name="death_date">2018-03-14</field>
+            <field name="bio">Stephen William Hawking was an English theoretical physicist and cosmologist, best known for his work on black holes.</field>
+        </record>
+
+        <record id="demo_author_martin" model="library.author">
+            <field name="name">George R.R. Martin</field>
+            <field name="nationality">American</field>
+            <field name="birth_date">1948-09-20</field>
+            <field name="bio">George Raymond Richard Martin is an American novelist and short story writer, screenwriter, and television producer — author of A Song of Ice and Fire.</field>
+        </record>
+
+        <record id="demo_author_lutz" model="library.author">
+            <field name="name">Mark Lutz</field>
+            <field name="nationality">American</field>
+            <field name="bio">American author of several popular Python programming books, including Learning Python.</field>
+        </record>
+
+        <record id="demo_author_clear" model="library.author">
+            <field name="name">James Clear</field>
+            <field name="nationality">American</field>
+            <field name="bio">James Clear is an American author and speaker, best known for Atomic Habits, which covers behavioural psychology and habit formation.</field>
+        </record>
+
+        <record id="demo_author_harari" model="library.author">
+            <field name="name">Yuval Noah Harari</field>
+            <field name="nationality">Israeli</field>
+            <field name="birth_date">1976-02-24</field>
+            <field name="bio">Israeli public intellectual, historian and professor at the Hebrew University of Jerusalem, author of Sapiens and Homo Deus.</field>
+        </record>
+
+        <record id="demo_author_dijk" model="library.author">
+            <field name="name">Thomas H. Cormen</field>
+            <field name="nationality">American</field>
+            <field name="bio">Thomas H. Cormen is a professor of computer science at Dartmouth College and co-author of Introduction to Algorithms.</field>
+        </record>
+
+        <!-- ══ Books ══════════════════════════════════════════════════════════ -->
+
+        <!-- 1. 1984 -->
+        <record id="demo_book_1984" model="library.book">
+            <field name="name">Nineteen Eighty-Four (1984)</field>
+            <field name="isbn">9780141036144</field>
+            <field name="barcode">LIB001</field>
+            <field name="author_ids" eval="[(4, ref('demo_author_orwell'))]"/>
+            <field name="publisher_id" ref="demo_pub_penguin"/>
+            <field name="category_ids" eval="[(4, ref('demo_cat_fiction'))]"/>
+            <field name="language">en</field>
+            <field name="pages">328</field>
+            <field name="year_published">1949</field>
+            <field name="price">12.99</field>
+            <field name="copies_total">3</field>
+            <field name="rating">5</field>
+            <field name="description">A dystopian novel set in a totalitarian society, following Winston Smith's struggle against Big Brother.</field>
+        </record>
+
+        <!-- 2. Animal Farm -->
+        <record id="demo_book_animal_farm" model="library.book">
+            <field name="name">Animal Farm</field>
+            <field name="isbn">9780141036137</field>
+            <field name="barcode">LIB002</field>
+            <field name="author_ids" eval="[(4, ref('demo_author_orwell'))]"/>
+            <field name="publisher_id" ref="demo_pub_penguin"/>
+            <field name="category_ids" eval="[(4, ref('demo_cat_fiction'))]"/>
+            <field name="language">en</field>
+            <field name="pages">112</field>
+            <field name="year_published">1945</field>
+            <field name="price">8.99</field>
+            <field name="copies_total">2</field>
+            <field name="rating">4</field>
+            <field name="description">A satirical allegorical novella about a group of farm animals who rebel against their human farmer.</field>
+        </record>
+
+        <!-- 3. The Fellowship of the Ring -->
+        <record id="demo_book_lotr" model="library.book">
+            <field name="name">The Fellowship of the Ring</field>
+            <field name="isbn">9780261102354</field>
+            <field name="barcode">LIB003</field>
+            <field name="author_ids" eval="[(4, ref('demo_author_tolkien'))]"/>
+            <field name="publisher_id" ref="demo_pub_penguin"/>
+            <field name="category_ids" eval="[(4, ref('demo_cat_fiction')), (4, ref('demo_cat_scifi'))]"/>
+            <field name="language">en</field>
+            <field name="pages">423</field>
+            <field name="year_published">1954</field>
+            <field name="price">14.99</field>
+            <field name="copies_total">2</field>
+            <field name="rating">5</field>
+            <field name="description">The first volume of J.R.R. Tolkien's epic fantasy The Lord of the Rings.</field>
+        </record>
+
+        <!-- 4. A Brief History of Time -->
+        <record id="demo_book_hawking" model="library.book">
+            <field name="name">A Brief History of Time</field>
+            <field name="isbn">9780553380163</field>
+            <field name="barcode">LIB004</field>
+            <field name="author_ids" eval="[(4, ref('demo_author_hawking'))]"/>
+            <field name="publisher_id" ref="demo_pub_oxford"/>
+            <field name="category_ids" eval="[(4, ref('demo_cat_science'))]"/>
+            <field name="language">en</field>
+            <field name="pages">212</field>
+            <field name="year_published">1988</field>
+            <field name="price">13.50</field>
+            <field name="copies_total">3</field>
+            <field name="rating">5</field>
+            <field name="description">A landmark volume in science writing explaining cosmology and the nature of time to the general reader.</field>
+        </record>
+
+        <!-- 5. A Game of Thrones -->
+        <record id="demo_book_got" model="library.book">
+            <field name="name">A Game of Thrones</field>
+            <field name="isbn">9780553593716</field>
+            <field name="barcode">LIB005</field>
+            <field name="author_ids" eval="[(4, ref('demo_author_martin'))]"/>
+            <field name="publisher_id" ref="demo_pub_penguin"/>
+            <field name="category_ids" eval="[(4, ref('demo_cat_fiction'))]"/>
+            <field name="language">en</field>
+            <field name="pages">694</field>
+            <field name="year_published">1996</field>
+            <field name="price">17.99</field>
+            <field name="copies_total">4</field>
+            <field name="rating">5</field>
+            <field name="description">The first novel in A Song of Ice and Fire — a series of epic fantasy novels set in the fictional continents of Westeros and Essos.</field>
+        </record>
+
+        <!-- 6. Learning Python -->
+        <record id="demo_book_python" model="library.book">
+            <field name="name">Learning Python</field>
+            <field name="isbn">9781449355739</field>
+            <field name="barcode">LIB006</field>
+            <field name="author_ids" eval="[(4, ref('demo_author_lutz'))]"/>
+            <field name="publisher_id" ref="demo_pub_oreilly"/>
+            <field name="category_ids" eval="[(4, ref('demo_cat_technology'))]"/>
+            <field name="language">en</field>
+            <field name="pages">1540</field>
+            <field name="year_published">2013</field>
+            <field name="price">49.99</field>
+            <field name="copies_total">2</field>
+            <field name="rating">4</field>
+            <field name="description">A comprehensive guide to Python programming, from basic types and functions to advanced topics like decorators and metaclasses.</field>
+        </record>
+
+        <!-- 7. Atomic Habits -->
+        <record id="demo_book_atomic" model="library.book">
+            <field name="name">Atomic Habits</field>
+            <field name="isbn">9780735211292</field>
+            <field name="barcode">LIB007</field>
+            <field name="author_ids" eval="[(4, ref('demo_author_clear'))]"/>
+            <field name="publisher_id" ref="demo_pub_penguin"/>
+            <field name="category_ids" eval="[(4, ref('demo_cat_selfhelp'))]"/>
+            <field name="language">en</field>
+            <field name="pages">320</field>
+            <field name="year_published">2018</field>
+            <field name="price">16.99</field>
+            <field name="copies_total">3</field>
+            <field name="rating">5</field>
+            <field name="description">A practical guide to building good habits and breaking bad ones using tiny changes that lead to remarkable results.</field>
+        </record>
+
+        <!-- 8. Sapiens -->
+        <record id="demo_book_sapiens" model="library.book">
+            <field name="name">Sapiens: A Brief History of Humankind</field>
+            <field name="isbn">9780062316097</field>
+            <field name="barcode">LIB008</field>
+            <field name="author_ids" eval="[(4, ref('demo_author_harari'))]"/>
+            <field name="publisher_id" ref="demo_pub_penguin"/>
+            <field name="category_ids" eval="[(4, ref('demo_cat_history')), (4, ref('demo_cat_science'))]"/>
+            <field name="language">en</field>
+            <field name="pages">443</field>
+            <field name="year_published">2011</field>
+            <field name="price">18.99</field>
+            <field name="copies_total">3</field>
+            <field name="rating">5</field>
+            <field name="description">Surveys the history of humankind from the evolution of archaic human species in the Stone Age up to the twenty-first century.</field>
+        </record>
+
+        <!-- 9. Introduction to Algorithms -->
+        <record id="demo_book_algo" model="library.book">
+            <field name="name">Introduction to Algorithms (CLRS)</field>
+            <field name="isbn">9780262033848</field>
+            <field name="barcode">LIB009</field>
+            <field name="author_ids" eval="[(4, ref('demo_author_dijk'))]"/>
+            <field name="publisher_id" ref="demo_pub_oxford"/>
+            <field name="category_ids" eval="[(4, ref('demo_cat_technology'))]"/>
+            <field name="language">en</field>
+            <field name="pages">1292</field>
+            <field name="year_published">2009</field>
+            <field name="price">89.99</field>
+            <field name="copies_total">2</field>
+            <field name="rating">4</field>
+            <field name="description">A comprehensive textbook covering all major algorithms and data structures used in computer science.</field>
+        </record>
+
+        <!-- ══ Members ════════════════════════════════════════════════════════ -->
+
+        <record id="demo_member_ahmed" model="library.member">
+            <field name="name">Ahmed Hassan</field>
+            <field name="email">ahmed.hassan@example.com</field>
+            <field name="phone">+20 100 123 4567</field>
+            <field name="membership_type">standard</field>
+            <field name="membership_date" eval="(DateTime.today() - timedelta(days=180)).strftime('%Y-%m-%d')"/>
+            <field name="expiry_date" eval="(DateTime.today() + timedelta(days=185)).strftime('%Y-%m-%d')"/>
+            <field name="max_borrow_limit">5</field>
+            <field name="gender">male</field>
+        </record>
+
+        <record id="demo_member_fatima" model="library.member">
+            <field name="name">Fatima Al-Rashid</field>
+            <field name="email">fatima.alrashid@example.com</field>
+            <field name="phone">+20 101 234 5678</field>
+            <field name="membership_type">student</field>
+            <field name="membership_date" eval="(DateTime.today() - timedelta(days=90)).strftime('%Y-%m-%d')"/>
+            <field name="expiry_date" eval="(DateTime.today() + timedelta(days=275)).strftime('%Y-%m-%d')"/>
+            <field name="max_borrow_limit">3</field>
+            <field name="gender">female</field>
+        </record>
+
+        <record id="demo_member_omar" model="library.member">
+            <field name="name">Omar Khalil</field>
+            <field name="email">omar.khalil@example.com</field>
+            <field name="phone">+20 102 345 6789</field>
+            <field name="membership_type">premium</field>
+            <field name="membership_date" eval="(DateTime.today() - timedelta(days=365)).strftime('%Y-%m-%d')"/>
+            <field name="expiry_date" eval="(DateTime.today() + timedelta(days=365)).strftime('%Y-%m-%d')"/>
+            <field name="max_borrow_limit">10</field>
+            <field name="gender">male</field>
+        </record>
+
+        <record id="demo_member_sara" model="library.member">
+            <field name="name">Sara Mohammed</field>
+            <field name="email">sara.mohammed@example.com</field>
+            <field name="phone">+20 103 456 7890</field>
+            <field name="membership_type">staff</field>
+            <field name="membership_date" eval="(DateTime.today() - timedelta(days=730)).strftime('%Y-%m-%d')"/>
+            <field name="expiry_date" eval="(DateTime.today() + timedelta(days=730)).strftime('%Y-%m-%d')"/>
+            <field name="max_borrow_limit">15</field>
+            <field name="gender">female</field>
+        </record>
+
+        <record id="demo_member_karim" model="library.member">
+            <field name="name">Karim Youssef</field>
+            <field name="email">karim.youssef@example.com</field>
+            <field name="phone">+20 104 567 8901</field>
+            <field name="membership_type">student</field>
+            <field name="membership_date" eval="(DateTime.today() - timedelta(days=60)).strftime('%Y-%m-%d')"/>
+            <field name="expiry_date" eval="(DateTime.today() + timedelta(days=305)).strftime('%Y-%m-%d')"/>
+            <field name="max_borrow_limit">3</field>
+            <field name="gender">male</field>
+        </record>
+
+        <!-- ══ Borrow Records ════════════════════════════════════════════════ -->
+
+        <!-- Active borrow — not yet due -->
+        <record id="demo_borrow_1" model="library.borrow">
+            <field name="book_id" ref="demo_book_atomic"/>
+            <field name="member_id" ref="demo_member_ahmed"/>
+            <field name="borrow_date" eval="(DateTime.today() - timedelta(days=5)).strftime('%Y-%m-%d')"/>
+            <field name="due_date" eval="(DateTime.today() + timedelta(days=9)).strftime('%Y-%m-%d')"/>
+            <field name="state">borrowed</field>
+        </record>
+
+        <!-- Active borrow — sapiens -->
+        <record id="demo_borrow_2" model="library.borrow">
+            <field name="book_id" ref="demo_book_sapiens"/>
+            <field name="member_id" ref="demo_member_fatima"/>
+            <field name="borrow_date" eval="(DateTime.today() - timedelta(days=3)).strftime('%Y-%m-%d')"/>
+            <field name="due_date" eval="(DateTime.today() + timedelta(days=11)).strftime('%Y-%m-%d')"/>
+            <field name="state">borrowed</field>
+        </record>
+
+        <!-- Overdue borrow -->
+        <record id="demo_borrow_3" model="library.borrow">
+            <field name="book_id" ref="demo_book_1984"/>
+            <field name="member_id" ref="demo_member_omar"/>
+            <field name="borrow_date" eval="(DateTime.today() - timedelta(days=20)).strftime('%Y-%m-%d')"/>
+            <field name="due_date" eval="(DateTime.today() - timedelta(days=6)).strftime('%Y-%m-%d')"/>
+            <field name="state">overdue</field>
+        </record>
+
+        <!-- Returned borrow -->
+        <record id="demo_borrow_4" model="library.borrow">
+            <field name="book_id" ref="demo_book_python"/>
+            <field name="member_id" ref="demo_member_sara"/>
+            <field name="borrow_date" eval="(DateTime.today() - timedelta(days=30)).strftime('%Y-%m-%d')"/>
+            <field name="due_date" eval="(DateTime.today() - timedelta(days=16)).strftime('%Y-%m-%d')"/>
+            <field name="return_date" eval="(DateTime.today() - timedelta(days=18)).strftime('%Y-%m-%d')"/>
+            <field name="state">returned</field>
+        </record>
+
+        <!-- Active borrow — karim -->
+        <record id="demo_borrow_5" model="library.borrow">
+            <field name="book_id" ref="demo_book_got"/>
+            <field name="member_id" ref="demo_member_karim"/>
+            <field name="borrow_date" eval="(DateTime.today() - timedelta(days=7)).strftime('%Y-%m-%d')"/>
+            <field name="due_date" eval="(DateTime.today() + timedelta(days=7)).strftime('%Y-%m-%d')"/>
+            <field name="state">borrowed</field>
+        </record>
+
+        <!-- ══ Reservations ══════════════════════════════════════════════════ -->
+
+        <!-- Pending reservation -->
+        <record id="demo_reservation_1" model="library.reservation">
+            <field name="book_id" ref="demo_book_1984"/>
+            <field name="member_id" ref="demo_member_fatima"/>
+            <field name="reservation_date" eval="DateTime.today().strftime('%Y-%m-%d')"/>
+            <field name="expiry_date" eval="(DateTime.today() + timedelta(days=7)).strftime('%Y-%m-%d')"/>
+            <field name="priority">1</field>
+            <field name="state">pending</field>
+            <field name="notes">Member requested high priority for academic research</field>
+        </record>
+
+        <!-- Another pending reservation -->
+        <record id="demo_reservation_2" model="library.reservation">
+            <field name="book_id" ref="demo_book_hawking"/>
+            <field name="member_id" ref="demo_member_ahmed"/>
+            <field name="reservation_date" eval="DateTime.today().strftime('%Y-%m-%d')"/>
+            <field name="expiry_date" eval="(DateTime.today() + timedelta(days=7)).strftime('%Y-%m-%d')"/>
+            <field name="priority">0</field>
+            <field name="state">pending</field>
+        </record>
+
+        <!-- ══ Fines ══════════════════════════════════════════════════════════ -->
+
+        <!-- Unpaid fine from overdue borrow_3 -->
+        <record id="demo_fine_1" model="library.fine">
+            <field name="borrow_id" ref="demo_borrow_3"/>
+            <field name="member_id" ref="demo_member_omar"/>
+            <field name="amount">30.00</field>
+            <field name="paid_amount">0.00</field>
+            <field name="notes">Automatically created — book overdue by 6 days × EGP 5/day</field>
+        </record>
+
+        <!-- Partial fine -->
+        <record id="demo_fine_2" model="library.fine">
+            <field name="borrow_id" ref="demo_borrow_4"/>
+            <field name="member_id" ref="demo_member_sara"/>
+            <field name="amount">10.00</field>
+            <field name="paid_amount">5.00</field>
+            <field name="notes">Partial payment received</field>
+        </record>
+
+    </data>
+</odoo>

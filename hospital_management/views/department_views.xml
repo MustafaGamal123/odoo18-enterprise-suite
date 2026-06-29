@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Department Form View -->
+    <record id="view_department_form" model="ir.ui.view">
+        <field name="name">hospital.department.form</field>
+        <field name="model">hospital.department</field>
+        <field name="arch" type="xml">
+            <form string="Department">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_doctors" type="object"
+                                class="oe_stat_button" icon="fa-user-md">
+                            <field name="doctor_count" widget="statinfo" string="Doctors"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Department Name" required="True"/></h1>
+                        <h3><field name="code" placeholder="Code" required="True"/></h3>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="hospital_id" required="True"/>
+                            <field name="head_doctor_id"
+                                   domain="[('hospital_id', '=', hospital_id)]"/>
+                            <field name="color" widget="color_picker"/>
+                            <field name="active"/>
+                        </group>
+                        <group>
+                            <field name="description" nolabel="True" colspan="2"
+                                   placeholder="Department description..."/>
+                        </group>
+                    </group>
+                    <group string="Doctors">
+                        <field name="doctor_ids" nolabel="True">
+                            <list>
+                                <field name="name"/>
+                                <field name="specialization"/>
+                                <field name="phone" widget="phone"/>
+                                <field name="is_available"/>
+                            </list>
+                        </field>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Department Tree View -->
+    <record id="view_department_tree" model="ir.ui.view">
+        <field name="name">hospital.department.tree</field>
+        <field name="model">hospital.department</field>
+        <field name="arch" type="xml">
+            <list string="Departments" decoration-muted="not active">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="hospital_id"/>
+                <field name="head_doctor_id"/>
+                <field name="doctor_count"/>
+                <field name="active" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Department Kanban View -->
+    <record id="view_department_kanban" model="ir.ui.view">
+        <field name="name">hospital.department.kanban</field>
+        <field name="model">hospital.department</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="hospital_id"/>
+                <field name="head_doctor_id"/>
+                <field name="doctor_count"/>
+                <field name="color"/>
+                <templates>
+                    <t t-name="card" t-att-class="['o_kanban_color_' + record.color.raw_value]">
+                        <div class="oe_kanban_global_click">
+                            <div class="oe_kanban_details">
+                                <strong><field name="name"/></strong>
+                                <div class="text-muted">Code: <field name="code"/></div>
+                                <div><field name="hospital_id"/></div>
+                                <div>Head: <field name="head_doctor_id"/></div>
+                                <div>👨‍⚕️ <field name="doctor_count"/> Doctors</div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Department Search -->
+    <record id="view_department_search" model="ir.ui.view">
+        <field name="name">hospital.department.search</field>
+        <field name="model">hospital.department</field>
+        <field name="arch" type="xml">
+            <search string="Search Departments">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="hospital_id"/>
+                <separator/>
+                <filter string="Active" name="active" domain="[('active','=',True)]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Hospital" name="grp_hospital" context="{'group_by': 'hospital_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Department Action -->
+    <record id="action_department" model="ir.actions.act_window">
+        <field name="name">Departments</field>
+        <field name="res_model">hospital.department</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="context">{'search_default_active': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first Department</p>
+        </field>
+    </record>
+
+</odoo>

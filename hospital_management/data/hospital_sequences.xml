@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- Patient Sequence -->
+        <record id="seq_hospital_patient" model="ir.sequence">
+            <field name="name">Hospital Patient</field>
+            <field name="code">hospital.patient</field>
+            <field name="prefix">PAT/%(year)s/</field>
+            <field name="padding">5</field>
+            <field name="number_increment">1</field>
+            <field name="number_next">1</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <!-- Doctor Sequence -->
+        <record id="seq_hospital_doctor" model="ir.sequence">
+            <field name="name">Hospital Doctor</field>
+            <field name="code">hospital.doctor</field>
+            <field name="prefix">DOC/%(year)s/</field>
+            <field name="padding">4</field>
+            <field name="number_increment">1</field>
+            <field name="number_next">1</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <!-- Appointment Sequence -->
+        <record id="seq_hospital_appointment" model="ir.sequence">
+            <field name="name">Hospital Appointment</field>
+            <field name="code">hospital.appointment</field>
+            <field name="prefix">APT/%(year)s/%(month)s/</field>
+            <field name="padding">4</field>
+            <field name="number_increment">1</field>
+            <field name="number_next">1</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <!-- Prescription Sequence -->
+        <record id="seq_hospital_prescription" model="ir.sequence">
+            <field name="name">Hospital Prescription</field>
+            <field name="code">hospital.prescription</field>
+            <field name="prefix">RX/%(year)s/</field>
+            <field name="padding">5</field>
+            <field name="number_increment">1</field>
+            <field name="number_next">1</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <!-- Admission Sequence -->
+        <record id="seq_hospital_admission" model="ir.sequence">
+            <field name="name">Hospital Admission</field>
+            <field name="code">hospital.admission</field>
+            <field name="prefix">ADM/%(year)s/</field>
+            <field name="padding">5</field>
+            <field name="number_increment">1</field>
+            <field name="number_next">1</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <!-- Working Days -->
+        <record id="working_day_mon" model="hospital.working.day">
+            <field name="name">Monday</field>
+            <field name="code">mon</field>
+            <field name="sequence">1</field>
+        </record>
+        <record id="working_day_tue" model="hospital.working.day">
+            <field name="name">Tuesday</field>
+            <field name="code">tue</field>
+            <field name="sequence">2</field>
+        </record>
+        <record id="working_day_wed" model="hospital.working.day">
+            <field name="name">Wednesday</field>
+            <field name="code">wed</field>
+            <field name="sequence">3</field>
+        </record>
+        <record id="working_day_thu" model="hospital.working.day">
+            <field name="name">Thursday</field>
+            <field name="code">thu</field>
+            <field name="sequence">4</field>
+        </record>
+        <record id="working_day_fri" model="hospital.working.day">
+            <field name="name">Friday</field>
+            <field name="code">fri</field>
+            <field name="sequence">5</field>
+        </record>
+        <record id="working_day_sat" model="hospital.working.day">
+            <field name="name">Saturday</field>
+            <field name="code">sat</field>
+            <field name="sequence">6</field>
+        </record>
+        <record id="working_day_sun" model="hospital.working.day">
+            <field name="name">Sunday</field>
+            <field name="code">sun</field>
+            <field name="sequence">7</field>
+        </record>
+
+        <!-- Medicine Categories -->
+        <record id="medicine_cat_antibiotics" model="hospital.medicine.category">
+            <field name="name">Antibiotics</field>
+        </record>
+        <record id="medicine_cat_analgesics" model="hospital.medicine.category">
+            <field name="name">Analgesics / Pain Relief</field>
+        </record>
+        <record id="medicine_cat_antihypertensives" model="hospital.medicine.category">
+            <field name="name">Antihypertensives</field>
+        </record>
+        <record id="medicine_cat_antidiabetics" model="hospital.medicine.category">
+            <field name="name">Antidiabetics</field>
+        </record>
+        <record id="medicine_cat_vitamins" model="hospital.medicine.category">
+            <field name="name">Vitamins &amp; Supplements</field>
+        </record>
+        <record id="medicine_cat_antihistamines" model="hospital.medicine.category">
+            <field name="name">Antihistamines</field>
+        </record>
+        <record id="medicine_cat_cardiovascular" model="hospital.medicine.category">
+            <field name="name">Cardiovascular</field>
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    views/library_borrow_views.xml
+    Borrow Record views: List, Form, Kanban, Search, Calendar, Graph
+-->
+<odoo>
+
+    <!-- ══ List View ════════════════════════════════════════════════════════ -->
+    <record id="view_library_borrow_list" model="ir.ui.view">
+        <field name="name">library.borrow.list</field>
+        <field name="model">library.borrow</field>
+        <field name="arch" type="xml">
+            <list string="Borrow Records"
+                  decoration-danger="state == 'overdue'"
+                  decoration-success="state == 'returned'"
+                  decoration-muted="state == 'cancelled'">
+                <field name="name" string="Reference"/>
+                <field name="book_id"/>
+                <field name="member_id"/>
+                <field name="borrow_date"/>
+                <field name="due_date"/>
+                <field name="return_date" optional="show"/>
+                <field name="days_overdue" string="Days Late" optional="show"/>
+                <field name="fine_amount" string="Fine (EGP)" optional="show"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'returned'"
+                       decoration-danger="state == 'overdue'"
+                       decoration-info="state == 'borrowed'"
+                       decoration-muted="state in ('draft', 'cancelled')"/>
+                <button name="action_borrow" string="Confirm" type="object"
+                        class="btn-primary btn-sm"
+                        invisible="state != 'draft'"
+                        groups="library_management.group_library_librarian"/>
+                <button name="action_return" string="Return" type="object"
+                        class="btn-success btn-sm"
+                        invisible="state not in ('borrowed', 'overdue')"
+                        groups="library_management.group_library_librarian"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ══ Form View ════════════════════════════════════════════════════════ -->
+    <record id="view_library_borrow_form" model="ir.ui.view">
+        <field name="name">library.borrow.form</field>
+        <field name="model">library.borrow</field>
+        <field name="arch" type="xml">
+            <form string="Borrow Record">
+                <header>
+                    <button name="action_borrow" string="Confirm Borrow"
+                            type="object" class="btn-primary"
+                            invisible="state != 'draft'"
+                            groups="library_management.group_library_librarian"/>
+                    <button name="action_return" string="Process Return"
+                            type="object" class="btn-success"
+                            invisible="state not in ('borrowed', 'overdue')"
+                            groups="library_management.group_library_librarian"/>
+                    <button name="action_cancel" string="Cancel"
+                            type="object" class="btn-secondary"
+                            invisible="state != 'draft'"
+                            groups="library_management.group_library_librarian"/>
+                    <button name="action_print_receipt" string="Print Receipt"
+                            type="object" class="btn-secondary"
+                            invisible="state == 'draft'"
+                            groups="library_management.group_library_librarian"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,borrowed,returned"/>
+                </header>
+
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+
+                    <group>
+                        <group string="Borrow Details">
+                            <field name="book_id"
+                                   domain="[('state', '=', 'available')]"
+                                   readonly="state != 'draft'"
+                                   options="{'no_create': True}"/>
+                            <field name="book_isbn" readonly="1"/>
+                            <field name="member_id"
+                                   readonly="state != 'draft'"
+                                   options="{'no_create': True}"/>
+                            <field name="librarian_id" readonly="1"/>
+                        </group>
+                        <group string="Dates">
+                            <field name="borrow_date" readonly="state != 'draft'"/>
+                            <field name="due_date" readonly="state != 'draft'"/>
+                            <field name="return_date" readonly="1"/>
+                            <field name="days_borrowed" readonly="1"/>
+                        </group>
+                    </group>
+
+                    <!-- Overdue Warning Banner -->
+                    <div class="alert alert-danger" role="alert"
+                         invisible="not is_overdue">
+                        <i class="fa fa-warning"/> This borrow record is
+                        <strong><field name="days_overdue" readonly="1"/> days overdue</strong>.
+                        Accrued fine: <strong>EGP <field name="fine_amount" readonly="1"/></strong>
+                    </div>
+
+                    <group string="Fine Information"
+                           invisible="fine_amount == 0 and state not in ('overdue', 'returned')">
+                        <field name="is_overdue" readonly="1" widget="boolean_toggle"/>
+                        <field name="days_overdue" readonly="1"/>
+                        <field name="fine_amount" readonly="1"/>
+                        <field name="fine_id" readonly="1"/>
+                    </group>
+
+                    <group string="Notes">
+                        <field name="notes" nolabel="1" placeholder="Additional notes..."/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- ══ Calendar View ════════════════════════════════════════════════════ -->
+    <record id="view_library_borrow_calendar" model="ir.ui.view">
+        <field name="name">library.borrow.calendar</field>
+        <field name="model">library.borrow</field>
+        <field name="arch" type="xml">
+            <calendar string="Borrow Calendar" date_start="borrow_date"
+                      date_stop="due_date" color="state" quick_create="false"
+                      mode="month">
+                <field name="book_id" string="Book"/>
+                <field name="member_id" string="Member"/>
+                <field name="state"/>
+            </calendar>
+        </field>
+    </record>
+
+    <!-- ══ Graph View ═══════════════════════════════════════════════════════ -->
+    <record id="view_library_borrow_graph" model="ir.ui.view">
+        <field name="name">library.borrow.graph</field>
+        <field name="model">library.borrow</field>
+        <field name="arch" type="xml">
+            <graph string="Borrow Statistics" type="bar">
+                <field name="borrow_date" interval="month"/>
+                <field name="state" type="col"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- ══ Search View ══════════════════════════════════════════════════════ -->
+    <record id="view_library_borrow_search" model="ir.ui.view">
+        <field name="name">library.borrow.search</field>
+        <field name="model">library.borrow</field>
+        <field name="arch" type="xml">
+            <search string="Search Borrow Records">
+                <field name="name" string="Reference"/>
+                <field name="book_id" string="Book"/>
+                <field name="member_id" string="Member"/>
+                <filter string="Active (Borrowed)" name="filter_borrowed"
+                        domain="[('state', '=', 'borrowed')]"/>
+                <filter string="Overdue" name="filter_overdue"
+                        domain="[('state', '=', 'overdue')]"/>
+                <filter string="Returned" name="filter_returned"
+                        domain="[('state', '=', 'returned')]"/>
+                <separator/>
+                <filter string="Due Today" name="filter_due_today"
+                        domain="[('due_date', '=', context_today().strftime('%Y-%m-%d'))]"/>
+                <filter string="Due This Week" name="filter_due_week"
+                        domain="[('due_date', '&lt;=', (context_today() + relativedelta(days=7)).strftime('%Y-%m-%d')),
+                                  ('state', '=', 'borrowed')]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Status" name="group_state"
+                            context="{'group_by': 'state'}"/>
+                    <filter string="Member" name="group_member"
+                            context="{'group_by': 'member_id'}"/>
+                    <filter string="Book" name="group_book"
+                            context="{'group_by': 'book_id'}"/>
+                    <filter string="Borrow Month" name="group_month"
+                            context="{'group_by': 'borrow_date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- ══ Window Action ════════════════════════════════════════════════════ -->
+    <record id="action_library_borrow" model="ir.actions.act_window">
+        <field name="name">Borrow Records</field>
+        <field name="res_model">library.borrow</field>
+        <field name="view_mode">list,form,calendar,graph</field>
+        <field name="search_view_id" ref="view_library_borrow_search"/>
+        <field name="context">{'search_default_filter_borrowed': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No borrow records yet. Start by borrowing a book!
+            </p>
+        </field>
+    </record>
+
+    <!-- Action for Overdue Records specifically -->
+    <record id="action_library_borrow_overdue" model="ir.actions.act_window">
+        <field name="name">Overdue Books</field>
+        <field name="res_model">library.borrow</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('state', '=', 'overdue')]</field>
+        <field name="context">{'search_default_filter_overdue': 1}</field>
+    </record>
+
+</odoo>

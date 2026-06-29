@@ -1,0 +1,59 @@
+/**
+ * Custom styles for the OWL Client Action — Property List View
+ * =============================================================
+ * Loaded via web.assets_backend in __manifest__.py.
+ * Prefix all classes with o_real_estate_management_ to avoid conflicts with core Odoo CSS.
+ */
+
+/* Root wrapper */
+.o_real_estate_management_list_view {
+    height: 100%;
+}
+
+/* Scrollable content below the control panel */
+.o_real_estate_management_list_view_content {
+    min-height: calc(100vh - 120px);
+}
+
+/* Page header */
+.o_real_estate_management_list_view_header h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #212529;
+}
+
+/* Search input focus ring matching Odoo purple accent */
+.o_real_estate_management_list_view_search .form-control:focus {
+    border-color: #714b67;
+    box-shadow: 0 0 0 0.2rem rgba(113, 75, 103, 0.25);
+}
+
+/* Property card hover effect */
+.o_real_estate_management_property_card {
+    border: 1px solid #dee2e6;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.o_real_estate_management_property_card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12) !important;
+}
+
+/* Detail list inside each card */
+.o_real_estate_management_property_details li {
+    padding: 2px 0;
+    color: #495057;
+}
+    
+/* State badges */
+.o_real_estate_management_property_card .badge {
+    font-size: 0.75rem;
+    text-transform: capitalize;
+}
+
+.scroll-container {
+    height: calc(100vh - 150px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}

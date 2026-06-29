@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    security/library_security.xml
+    Defines security groups for the Library Management System.
+
+    Groups:
+      - library.group_library_user      → Basic user: view catalogue, borrow/return
+      - library.group_library_librarian → Librarian: manage books, members, borrows
+      - library.group_library_manager   → Manager: full access, reports, settings
+-->
+<odoo>
+    <data noupdate="1">
+
+        <!-- ══ Module Category ══════════════════════════════════════════════ -->
+        <record id="module_library_management" model="ir.module.category">
+            <field name="name">Library</field>
+            <field name="description">Library Management System access groups</field>
+            <field name="sequence">20</field>
+        </record>
+
+        <!-- ══ Group: Library User ══════════════════════════════════════════ -->
+        <record id="group_library_user" model="res.groups">
+            <field name="name">User</field>
+            <field name="category_id" ref="module_library_management"/>
+            <field name="comment">
+                Library users can browse the book catalogue, view their
+                own borrow history, and make reservations.
+            </field>
+            <field name="users" eval="[(4, ref('base.user_admin'))]"/>
+        </record>
+
+        <!-- ══ Group: Librarian ═════════════════════════════════════════════ -->
+        <record id="group_library_librarian" model="res.groups">
+            <field name="name">Librarian</field>
+            <field name="category_id" ref="module_library_management"/>
+            <field name="implied_ids" eval="[(4, ref('group_library_user'))]"/>
+            <field name="comment">
+                Librarians can manage books, members, process borrows
+                and returns, and view all records.
+            </field>
+            <field name="users" eval="[(4, ref('base.user_admin'))]"/>
+        </record>
+
+        <!-- ══ Group: Library Manager ═══════════════════════════════════════ -->
+        <record id="group_library_manager" model="res.groups">
+            <field name="name">Manager</field>
+            <field name="category_id" ref="module_library_management"/>
+            <field name="implied_ids" eval="[(4, ref('group_library_librarian'))]"/>
+            <field name="comment">
+                Library managers have full access: configuration, reports,
+                fine management, and user administration.
+            </field>
+            <field name="users" eval="[(4, ref('base.user_admin'))]"/>
+        </record>
+
+        <!-- ══ Record Rules ═════════════════════════════════════════════════ -->
+
+        <!-- Users can only see their own borrow records (by member email link) -->
+        <!-- Librarians and managers see all records — no rule restriction applied -->
+
+    </data>
+</odoo>

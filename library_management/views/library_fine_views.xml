@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    views/library_fine_views.xml
+    Fine views: List, Form, Search
+-->
+<odoo>
+
+    <record id="view_library_fine_list" model="ir.ui.view">
+        <field name="name">library.fine.list</field>
+        <field name="model">library.fine</field>
+        <field name="arch" type="xml">
+            <list string="Fines"
+                  decoration-danger="state == 'pending'"
+                  decoration-warning="state == 'partial'"
+                  decoration-success="state in ('paid', 'waived')">
+                <field name="name" string="Reference"/>
+                <field name="member_id"/>
+                <field name="book_id" optional="show"/>
+                <field name="borrow_id"/>
+                <field name="days_overdue" string="Days Overdue"/>
+                <field name="amount" string="Fine Amount"/>
+                <field name="paid_amount" string="Paid"/>
+                <field name="balance_amount" string="Balance"/>
+                <field name="payment_date" optional="show"/>
+                <field name="state" widget="badge"
+                       decoration-danger="state == 'pending'"
+                       decoration-warning="state == 'partial'"
+                       decoration-success="state in ('paid', 'waived')"/>
+                <button name="action_pay_full" string="Pay All" type="object"
+                        class="btn-success btn-sm"
+                        invisible="state in ('paid', 'waived')"
+                        groups="library_management.group_library_librarian"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_library_fine_form" model="ir.ui.view">
+        <field name="name">library.fine.form</field>
+        <field name="model">library.fine</field>
+        <field name="arch" type="xml">
+            <form string="Library Fine">
+                <header>
+                    <button name="action_pay_full" string="Mark as Fully Paid"
+                            type="object" class="btn-success"
+                            invisible="state in ('paid', 'waived')"
+                            groups="library_management.group_library_librarian"/>
+                    <button name="action_waive" string="Waive Fine"
+                            type="object" class="btn-warning"
+                            invisible="state in ('paid', 'waived')"
+                            groups="library_management.group_library_manager"/>
+                    <button name="action_print_fine_report" string="Print Fine Report"
+                            type="object" class="btn-secondary"
+                            groups="library_management.group_library_librarian"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="pending,partial,paid"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group string="Fine Details">
+                            <field name="member_id" readonly="1"/>
+                            <field name="borrow_id" readonly="1"/>
+                            <field name="book_id" readonly="1"/>
+                            <field name="days_overdue" readonly="1"/>
+                        </group>
+                        <group string="Payment Details">
+                            <field name="amount" readonly="1"/>
+                            <field name="paid_amount"/>
+                            <field name="balance_amount" readonly="1"/>
+                            <field name="payment_date"/>
+                        </group>
+                    </group>
+                    <group string="Notes">
+                        <field name="notes" nolabel="1" placeholder="Notes or reason for waiver..."/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_library_fine_search" model="ir.ui.view">
+        <field name="name">library.fine.search</field>
+        <field name="model">library.fine</field>
+        <field name="arch" type="xml">
+            <search string="Search Fines">
+                <field name="name" string="Reference"/>
+                <field name="member_id" string="Member"/>
+                <field name="borrow_id" string="Borrow Record"/>
+                <filter string="Pending" name="filter_pending"
+                        domain="[('state', '=', 'pending')]"/>
+                <filter string="Partial" name="filter_partial"
+                        domain="[('state', '=', 'partial')]"/>
+                <filter string="Paid" name="filter_paid"
+                        domain="[('state', '=', 'paid')]"/>
+                <filter string="Waived" name="filter_waived"
+                        domain="[('state', '=', 'waived')]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Status" name="group_state"
+                            context="{'group_by': 'state'}"/>
+                    <filter string="Member" name="group_member"
+                            context="{'group_by': 'member_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_library_fine" model="ir.actions.act_window">
+        <field name="name">Fines</field>
+        <field name="res_model">library.fine</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_library_fine_search"/>
+        <field name="context">{'search_default_filter_pending': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No fines recorded yet.
+            </p>
+        </field>
+    </record>
+
+</odoo>

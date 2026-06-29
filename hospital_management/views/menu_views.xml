@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!-- Top Level Menu -->
+    <menuitem id="menu_hospital_root"
+              name="Hospital"
+              sequence="1"
+              web_icon="hospital_management,static/description/icon.png"
+              groups="group_hospital_user"/>
+
+    <!-- Dashboard -->
+    <menuitem id="menu_hospital_dashboard"
+              name="Dashboard"
+              parent="menu_hospital_root"
+              action="action_appointment"
+              sequence="10"/>
+
+    <!-- Patients -->
+    <menuitem id="menu_hospital_patient"
+              name="Patients"
+              parent="menu_hospital_root"
+              action="action_patient"
+              sequence="20"/>
+
+    <!-- Appointments -->
+    <menuitem id="menu_hospital_appointment_root"
+              name="Appointments"
+              parent="menu_hospital_root"
+              sequence="30"/>
+
+    <menuitem id="menu_hospital_appointment"
+              name="Appointments"
+              parent="menu_hospital_appointment_root"
+              action="action_appointment"
+              sequence="10"/>
+
+    <!-- Admissions -->
+    <menuitem id="menu_hospital_admission"
+              name="Admissions"
+              parent="menu_hospital_root"
+              action="action_admission"
+              sequence="40"/>
+              
+    <!-- Pharmacy -->
+    <menuitem id="menu_hospital_pharmacy"
+              name="Pharmacy"
+              parent="menu_hospital_root"
+              sequence="50"/>
+
+    <menuitem id="menu_hospital_prescription"
+              name="Prescriptions"
+              parent="menu_hospital_pharmacy"
+              action="action_prescription"
+              sequence="10"/>
+
+    <menuitem id="menu_hospital_medicine"
+              name="Medicines"
+              parent="menu_hospital_pharmacy"
+              action="action_medicine"
+              sequence="20"/>
+
+    <!-- Configuration -->
+    <menuitem id="menu_hospital_config"
+              name="Configuration"
+              parent="menu_hospital_root"
+              sequence="100"
+              groups="group_hospital_manager"/>
+
+    <menuitem id="menu_hospital_hospital"
+              name="Hospitals"
+              parent="menu_hospital_config"
+              action="action_hospital"
+              sequence="10"/>
+
+    <menuitem id="menu_hospital_department"
+              name="Departments"
+              parent="menu_hospital_config"
+              action="action_department"
+              sequence="20"/>
+
+    <menuitem id="menu_hospital_doctor"
+              name="Doctors"
+              parent="menu_hospital_config"
+              action="action_doctor"
+              sequence="30"/>
+
+    <menuitem id="menu_hospital_room"
+              name="Rooms"
+              parent="menu_hospital_config"
+              action="action_room"
+              sequence="40"/>
+
+</odoo>

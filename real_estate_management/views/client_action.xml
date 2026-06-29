@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!--
+        OWL Client Action — XML side
+        ==============================
+        ir.actions.client tells Odoo to render a JavaScript OWL component
+        instead of a standard list/form/kanban view.
+
+        Important link:
+          tag = "real_estate_management_property_list"
+          must match registry.category("actions").add("real_estate_management_property_list", ...)
+          in listView.js
+    -->
+    <record id="action_property_owl_list" model="ir.actions.client">
+        <field name="name">Property OWL List</field>
+        <field name="tag">real_estate_management_property_list</field>
+    </record>
+
+    <!-- Menu item to open the client action from the Real Estate app -->
+    <menuitem
+        id="menu_property_owl_list"
+        name="Property OWL List"
+        parent="real_estate_management.real_estate_root_menu"
+        action="action_property_owl_list"
+        sequence="15"/>
+</odoo>
